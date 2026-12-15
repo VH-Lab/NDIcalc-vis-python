@@ -1,0 +1,139 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/frequency/
+# The contract for the vis.frequency namespace.
+# MATLAB: +vis/+frequency/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: bandwidth
+    type: function
+    matlab_path: "+vis/+frequency/bandwidth.m"
+    matlab_last_sync_hash: "afd9bd92"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "BANDWIDTH - calculate the bandwidth between two
+      frequencies". The MATLAB source is the same as vlt.math.bandwidth of
+      vhlab-toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-
+      python does not have it yet. Port it there (it belongs to vlt) and re-
+      export it here, so there is one Python copy.
+
+  - name: compute_halfwidth
+    type: function
+    matlab_path: "+vis/+frequency/compute_halfwidth.m"
+    matlab_last_sync_hash: "fe5d3b71"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "COMPUTE_HALFWIDTH - find where signal reaches
+      maximum, 1/2 on left side, 1/2 on right side". Portable numerics for
+      spatial / temporal frequency tuning; waits for the frequency
+      calculators.
+
+  - name: compute_halfwidth_interp
+    type: function
+    matlab_path: "+vis/+frequency/compute_halfwidth_interp.m"
+    matlab_last_sync_hash: "92fa8b5e"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "COMPUTE_HALFWIDTH_INTERP - find the half-maximum
+      points either side of the peak". Portable numerics for spatial /
+      temporal frequency tuning; waits for the frequency calculators.
+
+  - name: dog
+    type: function
+    matlab_path: "+vis/+frequency/dog.m"
+    matlab_last_sync_hash: "fe5d3b71"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "DOG - difference of gaussians". Portable numerics for
+      spatial / temporal frequency tuning; waits for the frequency
+      calculators.
+
+  - name: dog_error
+    type: function
+    matlab_path: "+vis/+frequency/dog_error.m"
+    matlab_last_sync_hash: "5e9aa834"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "DOG_ERROR computes squared error of difference of
+      gaussians to data". Portable numerics for spatial / temporal frequency
+      tuning; waits for the frequency calculators.
+
+  - name: dog_fit
+    type: function
+    matlab_path: "+vis/+frequency/dog_fit.m"
+    matlab_last_sync_hash: "b8e7a18e"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "DOG_FIT - perform a difference of gaussians fit".
+      Portable numerics for spatial / temporal frequency tuning; waits for the
+      frequency calculators.
+
+  - name: movshon2005_cells
+    type: function
+    matlab_path: "+vis/+frequency/movshon2005_cells.m"
+    matlab_last_sync_hash: "e8a45c60"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "MOVSHON2005_CELLS - reproduced data from 2 examples
+      cells from Movshon et al". Portable numerics for spatial / temporal
+      frequency tuning; waits for the frequency calculators.
+
+  - name: movshon2005_fit
+    type: function
+    matlab_path: "+vis/+frequency/movshon2005_fit.m"
+    matlab_last_sync_hash: "3a4aadaf"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "MOVSHON2005_FIT - fit a Movshen et al. 2005 frequency
+      response function". Portable numerics for spatial / temporal frequency
+      tuning; waits for the frequency calculators.
+
+  - name: movshon2005_func
+    type: function
+    matlab_path: "+vis/+frequency/movshon2005_func.m"
+    matlab_last_sync_hash: "3a4aadaf"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "MOVSHON2005_FUNC - Movshen et al. 2005 frequency
+      response function". Portable numerics for spatial / temporal frequency
+      tuning; waits for the frequency calculators.
+
+  - name: rsquared
+    type: function
+    matlab_path: "+vis/+frequency/rsquared.m"
+    matlab_last_sync_hash: "43d60404"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "RSQUARED - coefficient of determination for a
+      frequency-tuning fit". Portable numerics for spatial / temporal
+      frequency tuning; waits for the frequency calculators.
+
+  - name: spatial_frequency_analysis
+    type: function
+    matlab_path: "+vis/+frequency/spatial_frequency_analysis.m"
+    matlab_last_sync_hash: "43d60404"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SFANALYSIS_COMPUTE  Analyze reponses to spatial
+      frequencies". Portable numerics for spatial / temporal frequency tuning;
+      waits for the frequency calculators.
+
+  - name: temporal_frequency_analysis
+    type: function
+    matlab_path: "+vis/+frequency/temporal_frequency_analysis.m"
+    matlab_last_sync_hash: "43d60404"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "TFANALYSIS_COMPUTE  Analyze reponses to temporal
+      frequencies". Portable numerics for spatial / temporal frequency tuning;
+      waits for the frequency calculators.

@@ -1,0 +1,47 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/viz/
+# The contract for the ndi.viz namespace.
+# MATLAB: +ndi/+viz/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: modulationIndex
+    type: function
+    matlab_path: "+ndi/+viz/modulationIndex.m"
+    matlab_last_sync_hash: "c89ba0e0"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "MODULATIONINDEX Adds a modulation index column to a
+      table based on paired responses.". A viewer over calculator documents.
+      Portable with pandas / matplotlib; no Python caller yet.
+
+  - name: plot_resp_sftf
+    type: function
+    matlab_path: "+ndi/+viz/plot_resp_sftf.m"
+    matlab_last_sync_hash: "6781de79"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "viz.plot_bayes_sftf - plot an array of bayesian
+      theta_pref likelihoods for a range of SF and TF preferences". A viewer
+      over calculator documents. Portable with pandas / matplotlib; no Python
+      caller yet.
+
+  - name: selectRowsByModulationIndex
+    type: function
+    matlab_path: "+ndi/+viz/selectRowsByModulationIndex.m"
+    matlab_last_sync_hash: "60231482"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SELECTROWSBYMODULATIONINDEX - Filter rows based on
+      the modulation index". A viewer over calculator documents. Portable with
+      pandas / matplotlib; no Python caller yet.

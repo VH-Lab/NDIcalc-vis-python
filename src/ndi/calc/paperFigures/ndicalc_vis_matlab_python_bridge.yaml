@@ -1,0 +1,109 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/calc/paperFigures/
+# The contract for the ndi.calc.paperFigures namespace.
+# MATLAB: +ndi/+calc/+paperFigures/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: exampleCells
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/exampleCells.m"
+    matlab_last_sync_hash: "f92a80b9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "EXAMPLECELLS - The example cells shown from each
+      session of the paper's dataset". Makes the figures of the calculators
+      paper from its example dataset; needs the calculators and viewers first.
+
+  - name: findElements
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/findElements.m"
+    matlab_last_sync_hash: "f92a80b9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "FINDELEMENTS - Look up the element documents of
+      example cells". Makes the figures of the calculators paper from its
+      example dataset; needs the calculators and viewers first.
+
+  - name: lastHartley
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/lastHartley.m"
+    matlab_last_sync_hash: "c9275fec"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "LASTHARTLEY - Keep only each cell's last Hartley
+      document". Makes the figures of the calculators paper from its example
+      dataset; needs the calculators and viewers first.
+
+  - name: openDataset
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/openDataset.m"
+    matlab_last_sync_hash: "1322bda7"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "OPENDATASET - Open the calculators paper example
+      dataset, downloading it if needed". Makes the figures of the calculators
+      paper from its example dataset; needs the calculators and viewers first.
+
+  - name: plotGrid
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/plotGrid.m"
+    matlab_last_sync_hash: "0d2da9cd"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOTGRID - Plot calculator documents in windows of
+      ROWS x COLS axes". Makes the figures of the calculators paper from its
+      example dataset; needs the calculators and viewers first.
+
+  - name: plotResults
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/plotResults.m"
+    matlab_last_sync_hash: "c9275fec"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOTRESULTS - Plot the calculator results shown in
+      the paper from the example dataset". Makes the figures of the
+      calculators paper from its example dataset; needs the calculators and
+      viewers first.
+
+  - name: recomputeResults
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/recomputeResults.m"
+    matlab_last_sync_hash: "b73548be"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "RECOMPUTERESULTS - Recompute the paper's example
+      results and plot them". Makes the figures of the calculators paper from
+      its example dataset; needs the calculators and viewers first.
+
+  - name: triangleNode
+    type: class
+    matlab_path: "+ndi/+calc/+paperFigures/triangleNode.m"
+    matlab_last_sync_hash: "4a0b68be"
+    inherits: "handle"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "TRIANGLENODE - A graphical object for creating
+      triangle/rectangle nodes in a figure.". Makes the figures of the
+      calculators paper from its example dataset; needs the calculators and
+      viewers first.
+
+  - name: trianglePipeline
+    type: function
+    matlab_path: "+ndi/+calc/+paperFigures/trianglePipeline.m"
+    matlab_last_sync_hash: "e515abf9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "TRIANGLEPIPELINE - Create a figure demonstrating a
+      processing pipeline". Makes the figures of the calculators paper from
+      its example dataset; needs the calculators and viewers first.

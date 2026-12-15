@@ -1,0 +1,74 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/fun/
+# The contract for the ndi.fun namespace.
+# MATLAB: +ndi/+fun/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: checkCalcDirectory
+    type: function
+    matlab_path: "+ndi/+fun/checkCalcDirectory.m"
+    matlab_last_sync_hash: "1d1c5b57"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CHECKCALCDIRECTORY - check that NDI can discover this
+      calculator package". Checks that NDI-matlab's path search finds this
+      calculator package. NDI-python finds calculator packages through the
+      `ndi.calc` entry point instead (ndi.fun.find_calc_directories), so a
+      Python check would test that mechanism; nobody has written one.
+
+  - name: labelPlottedLine
+    type: function
+    matlab_path: "+ndi/+fun/labelPlottedLine.m"
+    matlab_last_sync_hash: "b8e7a18e"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "LABELPLOTTEDLINE - name a plotted line so a reader
+      can identify it". No Python caller yet.
+
+  - name: ndiCalcVisPath
+    type: function
+    matlab_path: "+ndi/+fun/ndiCalcVisPath.m"
+    matlab_last_sync_hash: "b41ec8ce"
+    status: ported_differently
+    decision_log: >
+      MATLAB help line: "NDICALCVISPATH - return the path of the NDIcalc-vis-
+      matlab root directory". Returns the root directory of the MATLAB
+      toolbox. Python has no MATLAB toolbox directory to find; what NDI needs
+      from it -- the calculator document definitions -- is found through the
+      `ndi.calc` entry point of the `ndicalc-vis-matlab` Python package that
+      the MATLAB repository ships (ndicalc_vis_matlab.toolbox_dir), which NDI-
+      python already depends on.
+
+  - name: parforProgress
+    type: function
+    matlab_path: "+ndi/+fun/parforProgress.m"
+    matlab_last_sync_hash: "020359ef"
+    status: matlab_only
+    decision_log: >
+      MATLAB help line: "PARFORPROGRESS - report how much of a parfor loop has
+      finished". Reports progress from inside a MATLAB parfor loop, working
+      around the fact that parfor workers cannot update a shared counter.
+      Python has no parfor; NDI-python reports progress through
+      ndi.gui.component.ProgressBarWindow.
+
+  - name: progressReporter
+    type: function
+    matlab_path: "+ndi/+fun/progressReporter.m"
+    matlab_last_sync_hash: "b8e7a18e"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PROGRESSREPORTER - a progress bar that is always safe
+      to call". A progress bar that is safe to call with or without a display.
+      NDI-python has ndi.gui.component.ProgressBarWindow, which is silent
+      without a display; whether that covers this is not checked.

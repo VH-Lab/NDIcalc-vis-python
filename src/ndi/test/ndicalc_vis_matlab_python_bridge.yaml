@@ -1,0 +1,26 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/test/
+# The contract for the ndi.test namespace.
+# MATLAB: +ndi/+test/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: values_within_tolerance
+    type: function
+    matlab_path: "+ndi/+test/values_within_tolerance.m"
+    matlab_last_sync_hash: "df407d16"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "VALUES_WITHIN_TOLERANCE - check to see if values are
+      within a tolerance". A test helper for comparing calculator documents;
+      ports with the first calculator self-test.

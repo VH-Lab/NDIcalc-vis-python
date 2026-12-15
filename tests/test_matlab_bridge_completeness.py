@@ -2,7 +2,7 @@
 
 Four checks, described in docs/developer_notes/bridge.md:
 
-1. every MATLAB package is accounted for;
+1. every MATLAB package has a bridge file;
 2. every function of a bridged package has an entry (and no entry names a
    MATLAB file that is not there);
 3. every recorded hash is a commit of NDIcalc-vis-matlab;
@@ -33,7 +33,6 @@ yaml = pytest.importorskip("yaml")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC = REPO_ROOT / "src"
 BRIDGE_NAME = "ndicalc_vis_matlab_python_bridge.yaml"
-PACKAGES_FILE = REPO_ROOT / "docs" / "developer_notes" / "matlab_packages.yaml"
 
 MATLAB_PATH_ENV_VAR = "NDICALC_VIS_MATLAB_PATH"
 STRICT_ENV_VAR = "NDICALC_VIS_BRIDGE_CHECK_STRICT"
@@ -154,11 +153,6 @@ def matlab_packages(repo: Path) -> set[str]:
     return found
 
 
-def listed_packages() -> dict[str, dict]:
-    data = yaml.safe_load(PACKAGES_FILE.read_text())
-    return {p["matlab_package"]: p for p in data["packages"]}
-
-
 def drifted(repo: Path, entry: dict) -> str:
     """The MATLAB commits touching the entry's file after its recorded commit."""
     upto = "HEAD"
@@ -182,38 +176,23 @@ def drifted(repo: Path, entry: dict) -> str:
 
 
 class TestEveryPackageIsAccountedFor:
-    def test_every_matlab_package_is_listed(self, matlab_repo):
-        missing = sorted(matlab_packages(matlab_repo) - set(listed_packages()))
-        assert not missing, (
-            "NDIcalc-vis-matlab has package(s) that docs/developer_notes/matlab_packages.yaml "
-            "does not list:\n  " + "\n  ".join(missing) + "\nAdd each as not_started, or port it."
-        )
-
-    def test_no_listed_package_is_gone(self, matlab_repo):
-        gone = sorted(set(listed_packages()) - matlab_packages(matlab_repo))
-        assert not gone, (
-            "matlab_packages.yaml lists package(s) NDIcalc-vis-matlab no longer has:\n  "
-            + "\n  ".join(gone)
-        )
-
-    def test_the_marks_agree_with_the_bridge_files(self):
+    def test_every_matlab_package_has_a_bridge_file(self, matlab_repo):
         bridged = {matlab_package_of(b.parent) for b in bridge_files()}
-        problems = []
-        for name, package in listed_packages().items():
-            status = package.get("status")
-            if status not in ("bridged", "not_started"):
-                problems.append(f"{name}: status must be bridged or not_started, not {status!r}")
-            elif status == "bridged" and name not in bridged:
-                problems.append(
-                    f"{name}: marked bridged, but {python_dir_of(name)} has no {BRIDGE_NAME}"
-                )
-            elif status == "not_started" and name in bridged:
-                problems.append(f"{name}: has a bridge file, but is marked not_started")
-        problems += [
-            f"{name}: has a bridge file, but is not listed"
-            for name in sorted(bridged - set(listed_packages()))
-        ]
-        assert not problems, "\n".join(problems)
+        missing = sorted(matlab_packages(matlab_repo) - bridged)
+        assert not missing, (
+            "NDIcalc-vis-matlab has package(s) with no bridge file here:\n  "
+            + "\n  ".join(
+                f"{m}  ->  {python_dir_of(m).relative_to(REPO_ROOT)}/{BRIDGE_NAME}" for m in missing
+            )
+            + "\nAdd the file, with an entry for every function of the package."
+        )
+
+    def test_every_bridge_file_has_a_matlab_package(self, matlab_repo):
+        bridged = {matlab_package_of(b.parent) for b in bridge_files()}
+        gone = sorted(bridged - matlab_packages(matlab_repo))
+        assert (
+            not gone
+        ), "bridge file(s) for package(s) NDIcalc-vis-matlab does not have:\n  " + "\n  ".join(gone)
 
 
 # ---------------------------------------------------------------------------

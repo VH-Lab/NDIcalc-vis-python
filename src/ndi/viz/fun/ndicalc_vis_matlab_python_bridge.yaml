@@ -1,0 +1,46 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/viz/fun/
+# The contract for the ndi.viz.fun namespace.
+# MATLAB: +ndi/+viz/+fun/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: stimuluspurpose2stimulusresponse
+    type: function
+    matlab_path: "+ndi/+viz/+fun/stimuluspurpose2stimulusresponse.m"
+    matlab_last_sync_hash: "c94aa2f5"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "STIMULUSPURPOSE2STIMULUSRESPONSE - get stimulus
+      response documents based on purpose". A query helper for the viewers;
+      ports with them.
+
+  - name: stimuluspurpose2stimulusresponsequery
+    type: function
+    matlab_path: "+ndi/+viz/+fun/stimuluspurpose2stimulusresponsequery.m"
+    matlab_last_sync_hash: "8d91ce17"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "STIMULUSPURPOSE2STIMULUSRESPONSEQUERY - get query for
+      stimulus response documents based on purpose". A query helper for the
+      viewers; ports with them.
+
+  - name: stimuluspurpose2tuning
+    type: function
+    matlab_path: "+ndi/+viz/+fun/stimuluspurpose2tuning.m"
+    matlab_last_sync_hash: "8d91ce17"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "STIMULUSPURPOSE2TUNING - get stimulus tuning and fit
+      docs from stimulus purpose". A query helper for the viewers; ports with
+      them.

@@ -1,0 +1,140 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/calc/vis/
+# The contract for the ndi.calc.vis namespace.
+# MATLAB: +ndi/+calc/+vis/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: contrast_sensitivity
+    type: class
+    matlab_path: "+ndi/+calc/+vis/contrast_sensitivity.m"
+    matlab_last_sync_hash: "b8c25727"
+    inherits: "ndi.calculator"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CONTRAST_TUNING - a contrast_sensitivity
+      demonstration of an ndi.calculator object". An ndi.calculator. NOT
+      STARTED, and blocked on a decision: in Python this class would be
+      ndi.calc.vis.<name>, inside the `ndi` package that NDI-python owns as a
+      regular package, so this repository cannot add to it until NDI-python
+      opens ndi.calc for extension (or the calculators get another home). NDI-
+      python already has the base classes (ndi.calculator,
+      ndi.calc.tuning_fit).
+
+  - name: contrast_tuning
+    type: class
+    matlab_path: "+ndi/+calc/+vis/contrast_tuning.m"
+    matlab_last_sync_hash: "65aa1b27"
+    inherits: "ndi.calc.tuning_fit"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CONTRAST_TUNING - a contrast_tuning demonstration of
+      an ndi.calculator object". An ndi.calculator. NOT STARTED, and blocked
+      on a decision: in Python this class would be ndi.calc.vis.<name>, inside
+      the `ndi` package that NDI-python owns as a regular package, so this
+      repository cannot add to it until NDI-python opens ndi.calc for
+      extension (or the calculators get another home). NDI-python already has
+      the base classes (ndi.calculator, ndi.calc.tuning_fit).
+
+  - name: hartley
+    type: class
+    matlab_path: "+ndi/+calc/+vis/hartley.m"
+    matlab_last_sync_hash: "6b5752fa"
+    inherits: "ndi.calculator"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "HARTLEY - a hartley demonstration of an
+      ndi.calculator object". An ndi.calculator. NOT STARTED, and blocked on a
+      decision: in Python this class would be ndi.calc.vis.<name>, inside the
+      `ndi` package that NDI-python owns as a regular package, so this
+      repository cannot add to it until NDI-python opens ndi.calc for
+      extension (or the calculators get another home). NDI-python already has
+      the base classes (ndi.calculator, ndi.calc.tuning_fit).
+
+  - name: oridir_tuning
+    type: class
+    matlab_path: "+ndi/+calc/+vis/oridir_tuning.m"
+    matlab_last_sync_hash: "3c9b1fdd"
+    inherits: "ndi.calc.tuning_fit"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "oridir_tuning - ndi.calculator object that". An
+      ndi.calculator. NOT STARTED, and blocked on a decision: in Python this
+      class would be ndi.calc.vis.<name>, inside the `ndi` package that NDI-
+      python owns as a regular package, so this repository cannot add to it
+      until NDI-python opens ndi.calc for extension (or the calculators get
+      another home). NDI-python already has the base classes (ndi.calculator,
+      ndi.calc.tuning_fit).
+
+  - name: spatial_frequency_tuning
+    type: class
+    matlab_path: "+ndi/+calc/+vis/spatial_frequency_tuning.m"
+    matlab_last_sync_hash: "65aa1b27"
+    inherits: "ndi.calc.tuning_fit"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SPATIAL_FREQUENCY_TUNING - a spatial_frequency_tuning
+      demonstration of an ndi.calculator object". An ndi.calculator. NOT
+      STARTED, and blocked on a decision: in Python this class would be
+      ndi.calc.vis.<name>, inside the `ndi` package that NDI-python owns as a
+      regular package, so this repository cannot add to it until NDI-python
+      opens ndi.calc for extension (or the calculators get another home). NDI-
+      python already has the base classes (ndi.calculator,
+      ndi.calc.tuning_fit).
+
+  - name: speed_tuning
+    type: class
+    matlab_path: "+ndi/+calc/+vis/speed_tuning.m"
+    matlab_last_sync_hash: "b479b9c7"
+    inherits: "ndi.calc.tuning_fit"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SPEED_TUNING - a speed_tuning demonstration of an
+      ndi.calculator object". An ndi.calculator. NOT STARTED, and blocked on a
+      decision: in Python this class would be ndi.calc.vis.<name>, inside the
+      `ndi` package that NDI-python owns as a regular package, so this
+      repository cannot add to it until NDI-python opens ndi.calc for
+      extension (or the calculators get another home). NDI-python already has
+      the base classes (ndi.calculator, ndi.calc.tuning_fit).
+
+  - name: speed_tuning_bootstrap
+    type: class
+    matlab_path: "+ndi/+calc/+vis/speed_tuning_bootstrap.m"
+    matlab_last_sync_hash: "aaa24d51"
+    inherits: "ndi.calc.tuning_fit"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SPEED_TUNING_BOOTSTRAP - bootstrap the speed-tuning
+      fit and derive coupling indexes". An ndi.calculator. NOT STARTED, and
+      blocked on a decision: in Python this class would be
+      ndi.calc.vis.<name>, inside the `ndi` package that NDI-python owns as a
+      regular package, so this repository cannot add to it until NDI-python
+      opens ndi.calc for extension (or the calculators get another home). NDI-
+      python already has the base classes (ndi.calculator,
+      ndi.calc.tuning_fit).
+
+  - name: temporal_frequency_tuning
+    type: class
+    matlab_path: "+ndi/+calc/+vis/temporal_frequency_tuning.m"
+    matlab_last_sync_hash: "65aa1b27"
+    inherits: "ndi.calc.tuning_fit"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "TEMPORAL_FREQUENCY_TUNING - a
+      temporal_frequency_tuning demonstration of an ndi.calculator object". An
+      ndi.calculator. NOT STARTED, and blocked on a decision: in Python this
+      class would be ndi.calc.vis.<name>, inside the `ndi` package that NDI-
+      python owns as a regular package, so this repository cannot add to it
+      until NDI-python opens ndi.calc for extension (or the calculators get
+      another home). NDI-python already has the base classes (ndi.calculator,
+      ndi.calc.tuning_fit).

@@ -1,0 +1,174 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/viz/bigtable/
+# The contract for the ndi.viz.bigtable namespace.
+# MATLAB: +ndi/+viz/+bigtable/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: contrast_struct
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/contrast_struct.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: dir_struct
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/dir_struct.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: element_struct
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/element_struct.m"
+    matlab_last_sync_hash: "4c72714a"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ELEMENT_STRUCT - make a structure based on an ndi
+      element document". Builds the 'big table' of tuning results across
+      elements; portable with pandas; no Python caller yet.
+
+  - name: element_subject
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/element_subject.m"
+    matlab_last_sync_hash: "8d91ce17"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ELEMENT_SUBJECT - return elements and subject
+      information for a session/dataset". Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: freq_struct
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/freq_struct.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "property_name = 'temporal_frequency_tuning';". Builds
+      the 'big table' of tuning results across elements; portable with pandas;
+      no Python caller yet.
+
+  - name: prependvarnames
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/prependvarnames.m"
+    matlab_last_sync_hash: "8d91ce17"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PREPENDVARNAMES - add a prefix to variable names of a
+      table". Builds the 'big table' of tuning results across elements;
+      portable with pandas; no Python caller yet.
+
+  - name: stimtunefitT2features
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/stimtunefitT2features.m"
+    matlab_last_sync_hash: "20f4f537"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tc_table
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tc_table.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve2
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve2.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_dir
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_dir.m"
+    matlab_last_sync_hash: "f50cad54"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_dir2
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_dir2.m"
+    matlab_last_sync_hash: "f6e547cf"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_sf
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_sf.m"
+    matlab_last_sync_hash: "f50cad54"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_sf2
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_sf2.m"
+    matlab_last_sync_hash: "f6e547cf"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_struct
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_struct.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "This function can be modified by the following
+      name/value pairs:". Builds the 'big table' of tuning results across
+      elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_tf
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_tf.m"
+    matlab_last_sync_hash: "4c72714a"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.
+
+  - name: tuning_curve_tf2
+    type: function
+    matlab_path: "+ndi/+viz/+bigtable/tuning_curve_tf2.m"
+    matlab_last_sync_hash: "f6e547cf"
+    status: porting_deferred
+    decision_log: >
+      The MATLAB file has no help line. Builds the 'big table' of tuning
+      results across elements; portable with pandas; no Python caller yet.

@@ -40,8 +40,10 @@ is local to this repository.
 In short: each Python package has an `ndicalc_vis_matlab_python_bridge.yaml`
 with one entry per MATLAB function of that package, recording the MATLAB
 **commit** it was examined against (`git log -1 --format=%h -- <file>`) and
-every deliberate difference. MATLAB packages nobody has started are listed in
-`docs/developer_notes/matlab_packages.yaml`.
+every deliberate difference. Packages nobody has started have a bridge file
+too, with every function recorded as not ported; read a function's entry
+before porting it -- many say that vhlab-toolbox-python already has it, or
+should.
 
 When you port or change a function, update its entry in the same commit and
 tell the user what changed in the contract.

@@ -1,0 +1,86 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/viz/vis/
+# The contract for the ndi.viz.vis namespace.
+# MATLAB: +ndi/+viz/+vis/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: plot_oridir
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_oridir.m"
+    matlab_last_sync_hash: "e8a45c60"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_ORIDIR - visualize temporal frequency results
+      across conditions". A plot of calculator documents. Portable with
+      matplotlib; no Python caller yet.
+
+  - name: plot_oridir2
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_oridir2.m"
+    matlab_last_sync_hash: "ce066c08"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_ORIDIR - visualize temporal frequency results
+      across conditions". A plot of calculator documents. Portable with
+      matplotlib; no Python caller yet.
+
+  - name: plot_respmag
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_respmag.m"
+    matlab_last_sync_hash: "ce066c08"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_TF - visualize temporal frequency results across
+      conditions". A plot of calculator documents. Portable with matplotlib;
+      no Python caller yet.
+
+  - name: plot_sf
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_sf.m"
+    matlab_last_sync_hash: "e8a45c60"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_SF - visualize spatial frequency results across
+      conditions". A plot of calculator documents. Portable with matplotlib;
+      no Python caller yet.
+
+  - name: plot_sf2
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_sf2.m"
+    matlab_last_sync_hash: "ce066c08"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_SF - visualize temporal frequency results across
+      conditions". A plot of calculator documents. Portable with matplotlib;
+      no Python caller yet.
+
+  - name: plot_tf
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_tf.m"
+    matlab_last_sync_hash: "82716396"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_TF - visualize temporal frequency results across
+      conditions". A plot of calculator documents. Portable with matplotlib;
+      no Python caller yet.
+
+  - name: plot_tf2
+    type: function
+    matlab_path: "+ndi/+viz/+vis/plot_tf2.m"
+    matlab_last_sync_hash: "f0f5dc2c"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOT_TF - visualize temporal frequency results across
+      conditions". A plot of calculator documents. Portable with matplotlib;
+      no Python caller yet.

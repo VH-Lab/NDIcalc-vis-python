@@ -1,0 +1,227 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/revcorr/
+# The contract for the vis.revcorr namespace.
+# MATLAB: +vis/+revcorr/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: calc_significance
+    type: function
+    matlab_path: "+vis/+revcorr/calc_significance.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CALC_SIGNIFICANCE - generate the p-value array and
+      the rescaled matrix". Reverse correlation with Hartley stimuli; waits
+      for the hartley calculator.
+
+  - name: calculateHartleyResponse
+    type: function
+    matlab_path: "+vis/+revcorr/calculateHartleyResponse.m"
+    matlab_last_sync_hash: "020359ef"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CALCULATEHARTLEYRESPONSE - Compute the response of a
+      model cell to a Hartley stimulus". Reverse correlation with Hartley
+      stimuli; waits for the hartley calculator.
+
+  - name: gauss3fit
+    type: function
+    matlab_path: "+vis/+revcorr/gauss3fit.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ERROR: this function is not working". Its own help
+      text begins 'ERROR: this function is not working'. Do not port it as it
+      is; left for whoever ports vis.revcorr to confirm it can be dropped.
+
+  - name: generate_STA
+    type: function
+    matlab_path: "+vis/+revcorr/generate_STA.m"
+    matlab_last_sync_hash: "be34fc34"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "GENERATE_STA - Generate the Spike-Triggered Average
+      (STA) from Hartley stimulus". Reverse correlation with Hartley stimuli;
+      waits for the hartley calculator.
+
+  - name: get_cdf_val
+    type: function
+    matlab_path: "+vis/+revcorr/get_cdf_val.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "GET_CDF_VAL - generate the cdf value at position x".
+      Reverse correlation with Hartley stimuli; waits for the hartley
+      calculator.
+
+  - name: get_cmap
+    type: function
+    matlab_path: "+vis/+revcorr/get_cmap.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "GET_CMAP Summary - generate the color map for
+      plotting the p_value". Reverse correlation with Hartley stimuli; waits
+      for the hartley calculator.
+
+  - name: get_frames
+    type: function
+    matlab_path: "+vis/+revcorr/get_frames.m"
+    matlab_last_sync_hash: "d990c864"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "GET_FRAMES - extract the hartley stimulus parameters
+      and time points". Reverse correlation with Hartley stimuli; waits for
+      the hartley calculator.
+
+  - name: get_sigma
+    type: function
+    matlab_path: "+vis/+revcorr/get_sigma.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "GET_SIGMA - calculate the standard deviation for the
+      cumulative distribution function". Reverse correlation with Hartley
+      stimuli; waits for the hartley calculator.
+
+  - name: get_t0
+    type: function
+    matlab_path: "+vis/+revcorr/get_t0.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "GET_T0 - returns the time to begin and end the
+      reconstruction". Reverse correlation with Hartley stimuli; waits for the
+      hartley calculator.
+
+  - name: hartley_stimulus_resampled_time
+    type: function
+    matlab_path: "+vis/+revcorr/hartley_stimulus_resampled_time.m"
+    matlab_last_sync_hash: "f4142d08"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "HARTLEY_STIMULUS_RESAMPLED_TIME - generate a space-
+      time picture of the stimulus in a time interval". Reverse correlation
+      with Hartley stimuli; waits for the hartley calculator.
+
+  - name: json_file_processor
+    type: function
+    matlab_path: "+vis/+revcorr/json_file_processor.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "JSON_FILE_PROCESSOR - generate a list of useful data
+      for reverse". Reverse correlation with Hartley stimuli; waits for the
+      hartley calculator.
+
+  - name: main
+    type: function
+    matlab_path: "+vis/+revcorr/main.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "input_filename = '/Users/cxy/Reverse
+      Correlation/data/hartley_data/t00005_leftcortex_5 | 1_hartley.json';". A
+      developer's script with a hard-coded input file on one person's
+      computer. Probably nothing to port; left for whoever ports vis.revcorr
+      to confirm.
+
+  - name: mvnpdf_3
+    type: function
+    matlab_path: "+vis/+revcorr/mvnpdf_3.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "MVNPDF_3 - fit the data to a mvnpdf function".
+      Reverse correlation with Hartley stimuli; waits for the hartley
+      calculator.
+
+  - name: peak_time_profile
+    type: function
+    matlab_path: "+vis/+revcorr/peak_time_profile.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PEAK_TIME_PROFILE - compute a space x time profile
+      for a receptive field". Reverse correlation with Hartley stimuli; waits
+      for the hartley calculator.
+
+  - name: recover_sta
+    type: function
+    matlab_path: "+vis/+revcorr/recover_sta.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "RECOVER_STA - recover the spike triggered average
+      from the reconstruction block". Reverse correlation with Hartley
+      stimuli; waits for the hartley calculator.
+
+  - name: rescale_p_image
+    type: function
+    matlab_path: "+vis/+revcorr/rescale_p_image.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "RESCALE_P_IMAGE - rescale the P-value image so that
+      only very significant points are plotted". Reverse correlation with
+      Hartley stimuli; waits for the hartley calculator.
+
+  - name: rotate_sta
+    type: function
+    matlab_path: "+vis/+revcorr/rotate_sta.m"
+    matlab_last_sync_hash: "1f5be1f2"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ROTATE_STA - rotate the spike-triggered average to
+      the prevailing orientation". Reverse correlation with Hartley stimuli;
+      waits for the hartley calculator.
+
+  - name: setRF
+    type: function
+    matlab_path: "+vis/+revcorr/setRF.m"
+    matlab_last_sync_hash: "ffb4172a"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SETRF - set the receptive field for the simulation".
+      Reverse correlation with Hartley stimuli; waits for the hartley
+      calculator.
+
+  - name: sta_pipeline
+    type: function
+    matlab_path: "+vis/+revcorr/sta_pipeline.m"
+    matlab_last_sync_hash: "2e0415bf"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "STA_PIPELINE - generate the sta, p-value array,
+      rescaled matrix". Reverse correlation with Hartley stimuli; waits for
+      the hartley calculator.
+
+  - name: stim_plot
+    type: function
+    matlab_path: "+vis/+revcorr/stim_plot.m"
+    matlab_last_sync_hash: "7d5fe64f"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "STIM_PLOT - plot the stimulus reconstruction".
+      Reverse correlation with Hartley stimuli; waits for the hartley
+      calculator.
+
+  - name: test
+    type: function
+    matlab_path: "+vis/+revcorr/test.m"
+    matlab_last_sync_hash: "6f71e406"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "TEST - run the reverse correlation test". Reverse
+      correlation with Hartley stimuli; waits for the hartley calculator.

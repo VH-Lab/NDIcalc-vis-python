@@ -1,0 +1,25 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/oridir/fit/
+# The contract for the vis.oridir.fit namespace.
+# MATLAB: +vis/+oridir/+fit/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: doublegaussian
+    type: function
+    matlab_path: "+vis/+oridir/+fit/doublegaussian.m"
+    matlab_last_sync_hash: "0d459f97"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "DOUBLEGAUSSIAN - perform a double gaussian fit for
+      stimulus direction". Portable; waits for the oridir_tuning calculator.
