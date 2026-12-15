@@ -1,0 +1,165 @@
+name: Test Cross-Language Symmetry
+
+# MATLAB makes artifacts, Python makes artifacts and reads both, MATLAB reads
+# both. Modeled on NDI-python's workflow of the same name.
+#
+# NEEDS A MATLAB LICENSE. matlab-actions/setup-matlab licenses public
+# repositories by itself. While this repository is PRIVATE it needs a batch
+# licensing token in the secret MLM_LICENSE_TOKEN; without one the MATLAB
+# steps fail. Making the repository public removes the need.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  symmetry:
+    name: MATLAB <-> Python symmetry tests
+    runs-on: ubuntu-24.04
+    env:
+      MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
+
+    steps:
+      - name: Check out NDIcalc-vis-python
+        uses: actions/checkout@v4
+        with:
+          path: NDIcalc-vis-python
+
+      # A symmetry case is written in both repositories at once, usually on
+      # branches of the same name, so use that branch of the MATLAB
+      # repository when it exists.
+      - name: Check out NDIcalc-vis-matlab (matching branch)
+        uses: actions/checkout@v4
+        with:
+          repository: VH-Lab/NDIcalc-vis-matlab
+          ref: ${{ github.head_ref || github.ref_name }}
+          path: NDIcalc-vis-matlab
+        continue-on-error: true
+        id: matlab_checkout_branch
+
+      - name: Check out NDIcalc-vis-matlab (main fallback)
+        if: steps.matlab_checkout_branch.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          repository: VH-Lab/NDIcalc-vis-matlab
+          ref: main
+          path: NDIcalc-vis-matlab
+
+      - name: Start virtual display server
+        run: |
+          sudo apt-get install -y xvfb
+          Xvfb :99 &
+          echo "DISPLAY=:99" >> $GITHUB_ENV
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v2
+        with:
+          release: latest
+          cache: true
+          products: |
+            Communications_Toolbox
+            Optimization_Toolbox
+            Statistics_and_Machine_Learning_Toolbox
+            Signal_Processing_Toolbox
+            Curve_Fitting_Toolbox
+            Parallel_Computing_Toolbox
+
+      - name: Install MatBox
+        uses: ehennestad/matbox-actions/install-matbox@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # See ci.yml: NDI-python from the branch of its pull request 379 while
+      # that branch exists, from main once it is gone.
+      - name: Choose the NDI-python branch
+        id: ndi
+        run: |
+          repo=https://github.com/Waltham-Data-Science/NDI-python
+          if git ls-remote --exit-code --heads "$repo" claude/li2008-read-support >/dev/null; then
+            echo "ref=claude/li2008-read-support" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install NDI-python and this package
+        working-directory: NDIcalc-vis-python
+        run: |
+          python -m pip install --upgrade pip
+          pip install "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/${{ steps.ndi.outputs.ref }}.zip"
+          pip install "pandas>=2.0" "matplotlib>=3.5" pytest pyyaml tifffile
+          pip install --no-deps -e .
+
+      - name: "Stage 1: MATLAB makeArtifacts"
+        uses: matlab-actions/run-command@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          command: |
+            cd("NDIcalc-vis-matlab");
+            % as the repository's own test workflow sets MATLAB up
+            mkdir('tools');
+            copyfile('requirements.txt', fullfile('tools', 'requirements.txt'));
+            matbox.installRequirements(fullfile(pwd, 'tools'));
+            addpath(genpath(fullfile(pwd, 'tools')));
+            addpath(genpath('MATLAB-AddOns'));
+            addpath(genpath(pwd));
+            ndiParent = fileparts(fileparts(fileparts(ndi.toolboxdir)));
+            linkPath = fullfile(ndiParent, 'NDIcalc-vis-matlab');
+            if ~isfolder(linkPath)
+                system(sprintf('ln -s "%s" "%s"', pwd, linkPath));
+            end
+            addpath(fullfile(pwd, 'tests'));
+
+            % keep the resolved path for Stage 3, so nothing is installed twice
+            savedPathFile = fullfile(getenv("GITHUB_WORKSPACE"), "symmetry_matlabpath.txt");
+            fid = fopen(savedPathFile, "w");
+            assert(fid > 0, "Could not write the saved MATLAB path file.");
+            fprintf(fid, "%s", path());
+            fclose(fid);
+
+            import matlab.unittest.TestSuite
+            import matlab.unittest.TestRunner
+            suite = TestSuite.fromPackage("vis.symmetry.makeArtifacts", "IncludingSubpackages", true);
+            fprintf("\n=== MATLAB makeArtifacts: %d test(s) ===\n", numel(suite));
+            assert(~isempty(suite), "No MATLAB makeArtifacts tests found.")
+            results = TestRunner.withTextOutput("Verbosity", "Detailed").run(suite);
+            assert(all(~[results.Failed]), "MATLAB makeArtifacts failed")
+            assert(all(~[results.Incomplete]), "A MATLAB makeArtifacts test verified nothing")
+
+      - name: "Stage 2: Python makeArtifacts, then readArtifacts of both"
+        working-directory: NDIcalc-vis-python
+        run: |
+          pytest tests/symmetry/make_artifacts/ -v --tb=short
+          NDICALC_VIS_SYMMETRY_STRICT=1 pytest tests/symmetry/read_artifacts/ -v --tb=short
+
+      - name: "Stage 3: MATLAB readArtifacts of both"
+        uses: matlab-actions/run-command@v2
+        with:
+          command: |
+            cd("NDIcalc-vis-matlab");
+            savedPathFile = fullfile(getenv("GITHUB_WORKSPACE"), "symmetry_matlabpath.txt");
+            assert(isfile(savedPathFile), "The saved MATLAB path of Stage 1 is missing.");
+            path(fileread(savedPathFile));
+
+            import matlab.unittest.TestSuite
+            import matlab.unittest.TestRunner
+            suite = TestSuite.fromPackage("vis.symmetry.readArtifacts", "IncludingSubpackages", true);
+            fprintf("\n=== MATLAB readArtifacts: %d test(s) ===\n", numel(suite));
+            assert(~isempty(suite), "No MATLAB readArtifacts tests found.")
+            results = TestRunner.withTextOutput("Verbosity", "Detailed").run(suite);
+            assert(all(~[results.Failed]), "MATLAB readArtifacts failed")
+            % In this workflow both artifacts were made above, so a test that
+            % found none verified nothing, and that is a failure here.
+            incomplete = string({results([results.Incomplete]).Name});
+            assert(isempty(incomplete), "%s", "MATLAB readArtifacts: no artifact for " + strjoin(incomplete, ", "))

@@ -41,6 +41,9 @@ packages = ["src/vis"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The symmetry tests write to the system temp directory and need artifacts
+# made by MATLAB; they are run on their own (docs/developer_notes/symmetry_tests.md).
+addopts = "--ignore=tests/symmetry"
 
 [tool.black]
 line-length = 100

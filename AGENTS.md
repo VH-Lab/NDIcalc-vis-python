@@ -53,6 +53,12 @@ commit, and when MATLAB has changed a file since the commit its entry records
 (drift). Drift is cleared by reading the diff, never by bumping the hash
 unread.
 
+## Symmetry tests
+
+`docs/developer_notes/symmetry_tests.md`. A symmetry case is written twice,
+here and in NDIcalc-vis-matlab, and the two must describe the same thing:
+change them together, on branches of the same name.
+
 ## Before pushing
 
 ```bash
