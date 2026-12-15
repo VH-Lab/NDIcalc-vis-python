@@ -1,0 +1,97 @@
+# matlab_packages.yaml - every MATLAB package of NDIcalc-vis-matlab, and where
+# its Python port stands.
+#
+# A package with a bridge file (ndicalc_vis_matlab_python_bridge.yaml in the
+# mirrored Python directory) is recorded function by function there, and is
+# marked `bridged` here. A package nobody has started is marked `not_started`:
+# it has no bridge file and none of its functions is recorded yet. The first
+# port into such a package adds its bridge file, with an entry for EVERY
+# function of the package, and changes the mark.
+#
+# tests/test_matlab_bridge_completeness.py fails when NDIcalc-vis-matlab has a
+# package that is not listed here, when a listed package no longer exists, and
+# when a mark disagrees with whether the bridge file is there. So a new MATLAB
+# package cannot appear unnoticed.
+#
+# Listed against NDIcalc-vis-matlab main at 47ed5d35 (2026-12-15).
+
+packages:
+
+  - matlab_package: "+ndi/+calc/+paperFigures"
+    status: not_started
+
+  - matlab_package: "+ndi/+calc/+vis"
+    status: not_started
+    note: >
+      The calculators themselves (ndi.calc.vis.*). In Python these names
+      are inside the `ndi` package, which NDI-python owns as a regular
+      package; another distribution cannot add to it until NDI-python
+      opens ndi.calc for extension. Decide that before porting the first
+      one.
+
+  - matlab_package: "+ndi/+calc/+vis/+test"
+    status: not_started
+
+  - matlab_package: "+ndi/+fun"
+    status: not_started
+
+  - matlab_package: "+ndi/+fun/+spiketrains"
+    status: not_started
+
+  - matlab_package: "+ndi/+test"
+    status: not_started
+
+  - matlab_package: "+ndi/+test/+calc/+mock/+oridir_tuning"
+    status: not_started
+
+  - matlab_package: "+ndi/+viz"
+    status: not_started
+
+  - matlab_package: "+ndi/+viz/+bigtable"
+    status: not_started
+
+  - matlab_package: "+ndi/+viz/+fun"
+    status: not_started
+
+  - matlab_package: "+ndi/+viz/+vis"
+    status: not_started
+
+  - matlab_package: "+vis"
+    status: not_started
+
+  - matlab_package: "+vis/+contrast"
+    status: not_started
+
+  - matlab_package: "+vis/+contrast/+indexes"
+    status: not_started
+
+  - matlab_package: "+vis/+frequency"
+    status: not_started
+
+  - matlab_package: "+vis/+oridir"
+    status: not_started
+
+  - matlab_package: "+vis/+oridir/+cellmap"
+    status: bridged
+    python_package: "src/vis/oridir/cellmap"
+
+  - matlab_package: "+vis/+oridir/+fit"
+    status: not_started
+
+  - matlab_package: "+vis/+oridir/+index"
+    status: not_started
+
+  - matlab_package: "+vis/+oridir/+plot"
+    status: not_started
+
+  - matlab_package: "+vis/+revcorr"
+    status: not_started
+
+  - matlab_package: "+vis/+speed"
+    status: not_started
+
+  - matlab_package: "+vis/+speed/+bootstrap"
+    status: not_started
+
+  - matlab_package: "+vis/+speed/+test"
+    status: not_started
