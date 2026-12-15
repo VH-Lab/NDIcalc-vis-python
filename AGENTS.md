@@ -14,6 +14,9 @@ and follows that repository's porting rules
 
 - **Names match MATLAB exactly.** `fitTable`, not `fit_table`. The MATLAB
   package `+vis/+oridir/+cellmap` is the Python package `vis.oridir.cellmap`.
+- **`src/vis/` has no `__init__.py`, and must not get one.** `vis` is a
+  namespace package, so that other repositories can add to it, as in MATLAB.
+  Every package below it (`vis/oridir/`, ...) has an `__init__.py` as usual.
 - **Name/value options keep their MATLAB names** as keyword-only arguments
   (`Epoch=`, `PThreshold=`).
 - **Tables are pandas DataFrames** with MATLAB's variable names as columns.

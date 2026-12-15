@@ -8,6 +8,11 @@ MATLAB is the source of truth; this repository follows it. The Python package
 is named `vis`, like the MATLAB package `+vis`, so `vis.oridir.cellmap.fitTable`
 is the same call in both languages.
 
+`vis` is a namespace package: `src/vis/` has no `__init__.py`, on purpose.
+Python then merges every installed `vis/` folder, so another repository can
+add its own `vis.something` beside this one, as MATLAB packages allow. Import
+the subpackage you want (`import vis.oridir.cellmap`).
+
 ## What is here
 
 So far, one package: **`vis.oridir.cellmap`**, the viewers and table readers for

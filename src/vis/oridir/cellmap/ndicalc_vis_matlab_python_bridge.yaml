@@ -8,8 +8,7 @@ project_metadata:
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
     Ported 2026-12-15 against NDIcalc-vis-matlab main at dd111b7d, except
-    epochConditions, which follows VH-Lab/NDIcalc-vis-matlab#124 (d3c0dd75),
-    not yet merged when this was written. MATLAB tables are pandas
+    epochConditions, which follows VH-Lab/NDIcalc-vis-matlab#124 (d3c0dd75). MATLAB tables are pandas
     DataFrames with the same column names; name/value options are
     keyword-only arguments under the same names. Every function here reads
     documents or draws; none computes or stores a result.
@@ -35,12 +34,12 @@ functions:
     matlab_last_sync_hash: "d3c0dd75"
     python_path: "vis/oridir/cellmap/tables.py"
     decision_log: >
-      Follows the version of VH-Lab/NDIcalc-vis-matlab#124, which reads the
-      'openminds_stimulus' documents directly (epochid.epochid and
-      openminds.fields.name) instead of going through
+      Follows VH-Lab/NDIcalc-vis-matlab#124 (d3c0dd75, merged 2026-12-15),
+      which reads the 'openminds_stimulus' documents directly
+      (epochid.epochid and openminds.fields.name) instead of going through
       ndi.fun.docTable.openminds. Same columns and the same three substring
-      tests. The commit was read from refs/pull/124/head. Once #124
-      merges, record the merge commit here.
+      tests. The names in 'approach' are joined in the order the database
+      returns the documents, as in MATLAB.
 
   - name: fieldChoices
     matlab_path: "+vis/+oridir/+cellmap/fieldChoices.m"
