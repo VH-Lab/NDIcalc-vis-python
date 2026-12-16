@@ -40,28 +40,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      # This package needs the image reader, ndi.probe.image and the ndi.fun
-      # helpers that NDI-python gained in Waltham-Data-Science/NDI-python
-      # #377, #378 and #379. Until those merge they are only on the branch
-      # of #379, so use that branch while it exists and main once it is gone.
-      # When #379 has merged, this step can be deleted.
-      - name: Choose the NDI-python branch
-        id: ndi
-        run: |
-          repo=https://github.com/Waltham-Data-Science/NDI-python
-          if git ls-remote --exit-code --heads "$repo" claude/li2008-read-support >/dev/null; then
-            echo "ref=claude/li2008-read-support" >> "$GITHUB_OUTPUT"
-          else
-            echo "ref=main" >> "$GITHUB_OUTPUT"
-          fi
-
-      # NDI-python is installed first, from the branch chosen above, and this
-      # package without its dependencies, so that pip does not replace that
-      # NDI-python with the main-branch one named in pyproject.toml.
+      # NDI-python is installed first and this package without its
+      # dependencies, so that pip resolves NDI-python's dependencies once.
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/${{ steps.ndi.outputs.ref }}.zip"
+          pip install "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/main.zip"
           pip install "pandas>=2.0" "matplotlib>=3.5" pytest pyyaml tifffile
           pip install --no-deps -e .
 

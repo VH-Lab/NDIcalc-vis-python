@@ -85,8 +85,6 @@ side has to follow, record the new commit and say so in the `decision_log`.
 Do not bump a hash without reading the diff: the hash is a claim that someone
 did.
 
-## Not here yet
+## Symmetry tests
 
-Symmetry tests (each language reads what the other wrote), as described in
-NDI-python's `docs/developer_notes/symmetry_tests.md`. They need a MATLAB half
-in NDIcalc-vis-matlab.
+Separate from the bridge: see `docs/developer_notes/symmetry_tests.md`.
