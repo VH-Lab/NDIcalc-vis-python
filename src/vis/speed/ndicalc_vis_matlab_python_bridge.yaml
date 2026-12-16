@@ -102,6 +102,8 @@ functions:
     decision_log: >
       MATLAB help line: "TUNINGFUNC - produce responses given a speed tuning
       function". It began as vlt.neuro.vision.speed.tuningfunc of vhlab-
-      toolbox-matlab (36b9022) and has since diverged from it (about 10
-      differing lines). Portable numerics for speed tuning; waits for the
+      toolbox-matlab (36b9022). The two are the same code again since
+      vhlab-toolbox-matlab#161 (e06a0a9, 2026-12): only the help text
+      differs. A Python port should therefore be one function, in
+      vhlab-toolbox-python, that this package calls. Waits for the
       speed_tuning calculator.
