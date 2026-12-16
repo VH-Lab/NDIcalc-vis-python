@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ndicalc-vis"
+version = "0.1.0"
+description = "NDI calculators and viewers for vision research - Python port of NDIcalc-vis-matlab"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "VH-Lab", email = "vhlab@brandeis.edu"}]
+requires-python = ">=3.10"
+dependencies = [
+    # NDI-python is not on PyPI. The URL is GitHub's zip archive of its main
+    # branch, fetched over plain HTTPS, as NDI-python does for its own
+    # siblings (no system git needed).
+    "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/main.zip",
+    "numpy>=1.20.0",
+    "pandas>=2.0",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "pyyaml>=6.0",
+    "tifffile>=2021.7.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/VH-Lab/NDIcalc-vis-python"
+"MATLAB source" = "https://github.com/VH-Lab/NDIcalc-vis-matlab"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
