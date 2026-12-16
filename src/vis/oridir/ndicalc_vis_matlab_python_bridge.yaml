@@ -1,0 +1,118 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/oridir/
+# The contract for the vis.oridir namespace.
+# MATLAB: +vis/+oridir/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: dirspace2orispace
+    type: function
+    matlab_path: "+vis/+oridir/dirspace2orispace.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "DIRSPACE2ORISPACE - Converts direction responses to
+      orientation responses". The MATLAB source is the same as
+      vlt.neuro.vision.oridir.dirspace2orispace of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: doublegaussianfunc
+    type: function
+    matlab_path: "+vis/+oridir/doublegaussianfunc.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "vlt.neuro.vision.oridir.doublegaussianfunc - compute
+      responses for double gaussian fit". The MATLAB source is the same as
+      vlt.neuro.vision.oridir.doublegaussianfunc of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: dsi2dirparams
+    type: function
+    matlab_path: "+vis/+oridir/dsi2dirparams.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "DSI2DIRPARAMS - Given a DSI, generate double gaussian
+      parameters that has that dsi index". The MATLAB source is the same as
+      vlt.neuro.vision.oridir.dsi2dirparams of vhlab-toolbox-matlab (36b9022)
+      apart from package names. vhlab-toolbox-python does not have it yet.
+      Port it there (it belongs to vlt) and re-export it here, so there is one
+      Python copy.
+
+  - name: osi2oriparams
+    type: function
+    matlab_path: "+vis/+oridir/osi2oriparams.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "OSI2ORIPARAMS - Given an OSI, generate double
+      gaussian parameters that has that osi index". The MATLAB source is the
+      same as vlt.neuro.vision.oridir.osi2oriparams of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: osi2oriparams2
+    type: function
+    matlab_path: "+vis/+oridir/osi2oriparams2.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "OSI2ORIPARAMS - Given an OSI, generate double
+      gaussian parameters that has that osi index". The MATLAB source is the
+      same as vlt.neuro.vision.oridir.osi2oriparams2 of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: rotated_oripref_stats
+    type: function
+    matlab_path: "+vis/+oridir/rotated_oripref_stats.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ROTATED_ORIPREF_STATS - compute mean and dispersion
+      of a set of orientation angle preferences with respect to a reference
+      angle". The MATLAB source is the same as
+      vlt.neuro.vision.oridir.rotated_oripref_stats of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: rotatedircurve
+    type: function
+    matlab_path: "+vis/+oridir/rotatedircurve.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ROTATEDIRCURVE - rotate a direction curve so that
+      it's highest value is at a defined place". The MATLAB source is the same
+      as vlt.neuro.vision.oridir.rotatedircurve of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: vector_direction_pref
+    type: function
+    matlab_path: "+vis/+oridir/vector_direction_pref.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "VECTOR_DIRECTION_PREF - Determine dir
+      preference/response w/ vector methods". Portable numerics for
+      orientation / direction tuning; waits for the oridir_tuning calculator.

@@ -1,0 +1,40 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/speed/test/
+# The contract for the vis.speed.test namespace.
+# MATLAB: +vis/+speed/+test/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: fittest
+    type: function
+    matlab_path: "+vis/+speed/+test/fittest.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "Demonstration script for calculating responses and
+      fits of speed tuning". It began as vlt.neuro.vision.speed.test.fittest
+      of vhlab-toolbox-matlab (36b9022) and has since diverged from it (about
+      12 differing lines). A demonstration script. Port it with vis.speed if
+      it is still wanted then.
+
+  - name: responseplay
+    type: function
+    matlab_path: "+vis/+speed/+test/responseplay.m"
+    matlab_last_sync_hash: "ebd43f32"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "RESPONSEPLAY - A function to demonstrate the speed
+      tuning response function". It began as
+      vlt.neuro.vision.speed.test.responseplay of vhlab-toolbox-matlab
+      (36b9022) and has since diverged from it (about 6 differing lines). A
+      demonstration script. Port it with vis.speed if it is still wanted then.

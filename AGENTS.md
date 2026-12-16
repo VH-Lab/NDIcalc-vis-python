@@ -31,30 +31,36 @@ and follows that repository's porting rules
   documents and draws. It does not compute a result that should be stored, and
   it does not write to the database.
 
-## The bridge file
+## The bridge
 
-Each package has an `ndicalc_vis_matlab_python_bridge.yaml` with one entry per
-MATLAB function of that package:
+Read `docs/developer_notes/bridge.md` before porting. It says where the rules
+are (NDI-python's bridge specification; they are not repeated here) and what
+is local to this repository.
 
-- `matlab_path` and `matlab_last_sync_hash`: the file and the **commit** of
-  NDIcalc-vis-matlab it was examined against
-  (`git log -1 --format=%h -- <file>`).
-- `python_path` for a ported function, or `status: porting_deferred` /
-  `matlab_only` with a `decision_log` saying why.
-- `decision_log`: every deliberate difference from MATLAB.
+In short: each Python package has an `ndicalc_vis_matlab_python_bridge.yaml`
+with one entry per MATLAB function of that package, recording the MATLAB
+**commit** it was examined against (`git log -1 --format=%h -- <file>`) and
+every deliberate difference. Packages nobody has started have a bridge file
+too, with every function recorded as not ported; read a function's entry
+before porting it -- many say that vhlab-toolbox-python already has it, or
+should.
 
 When you port or change a function, update its entry in the same commit and
 tell the user what changed in the contract.
 
-`tests/test_bridge.py` checks that every entry that names a `python_path`
-resolves to a real function. It does not compare against a MATLAB checkout
-yet.
+CI fails when a MATLAB function has no entry, when a recorded hash is not a
+commit, and when MATLAB has changed a file since the commit its entry records
+(drift). Drift is cleared by reading the diff, never by bumping the hash
+unread.
 
 ## Before pushing
 
 ```bash
 black src tests && ruff check src tests && pytest
 ```
+
+With NDIcalc-vis-matlab cloned beside this repository (full history), that
+also runs the bridge checks; without it they skip locally and fail in CI.
 
 Tests build their own small NDI session (`tests/conftest.py`). They do not
 download data.

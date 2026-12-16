@@ -1,0 +1,112 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/calc/vis/test/
+# The contract for the ndi.calc.vis.test namespace.
+# MATLAB: +ndi/+calc/+vis/+test/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: contrast_tuning_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/contrast_tuning_compare_docs.m"
+    matlab_last_sync_hash: "4e0e51c9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "Comparing Contrast_tuning". Compares a calculator's
+      document with a stored expectation, field by field, for the calculator
+      self-tests; ports with its calculator. The stored expectations and
+      tolerances (mock.N.compare.json in NDIcalc-vis-matlab) can be reused as
+      they are.
+
+  - name: contrastsensitivity_calc_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/contrastsensitivity_calc_compare_docs.m"
+    matlab_last_sync_hash: "83240ce9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "contrastsensitivity_calc_compare_docs". Compares a
+      calculator's document with a stored expectation, field by field, for the
+      calculator self-tests; ports with its calculator. The stored
+      expectations and tolerances (mock.N.compare.json in NDIcalc-vis-matlab)
+      can be reused as they are.
+
+  - name: hartley_reverse_correlation_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/hartley_reverse_correlation_compare_docs.m"
+    matlab_last_sync_hash: "51697774"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "hartley_reverse_correlation_compare_docs". Compares a
+      calculator's document with a stored expectation, field by field, for the
+      calculator self-tests; ports with its calculator. The stored
+      expectations and tolerances (mock.N.compare.json in NDIcalc-vis-matlab)
+      can be reused as they are.
+
+  - name: oridir_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/oridir_compare_docs.m"
+    matlab_last_sync_hash: "4e0e51c9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ORIDIR_COMPARE_DOCS". Compares a calculator's
+      document with a stored expectation, field by field, for the calculator
+      self-tests; ports with its calculator. The stored expectations and
+      tolerances (mock.N.compare.json in NDIcalc-vis-matlab) can be reused as
+      they are.
+
+  - name: oridir_compare_docs_older
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/oridir_compare_docs_older.m"
+    matlab_last_sync_hash: "cf60f749"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "ORIDIR_COMPARE_DOCS". Compares a calculator's
+      document with a stored expectation, field by field, for the calculator
+      self-tests; ports with its calculator. The stored expectations and
+      tolerances (mock.N.compare.json in NDIcalc-vis-matlab) can be reused as
+      they are.
+
+  - name: spatial_frequency_tuning_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/spatial_frequency_tuning_compare_docs.m"
+    matlab_last_sync_hash: "4e0e51c9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "Comparing spatial_frequency_tuning". Compares a
+      calculator's document with a stored expectation, field by field, for the
+      calculator self-tests; ports with its calculator. The stored
+      expectations and tolerances (mock.N.compare.json in NDIcalc-vis-matlab)
+      can be reused as they are.
+
+  - name: speed_tuning_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/speed_tuning_compare_docs.m"
+    matlab_last_sync_hash: "4e0e51c9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "Speed_Tuning_Compare_Docs". Compares a calculator's
+      document with a stored expectation, field by field, for the calculator
+      self-tests; ports with its calculator. The stored expectations and
+      tolerances (mock.N.compare.json in NDIcalc-vis-matlab) can be reused as
+      they are.
+
+  - name: temporal_frequency_tuning_compare_docs
+    type: function
+    matlab_path: "+ndi/+calc/+vis/+test/temporal_frequency_tuning_compare_docs.m"
+    matlab_last_sync_hash: "4e0e51c9"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "Comparing temporal_frequency_tuning". Compares a
+      calculator's document with a stored expectation, field by field, for the
+      calculator self-tests; ports with its calculator. The stored
+      expectations and tolerances (mock.N.compare.json in NDIcalc-vis-matlab)
+      can be reused as they are.

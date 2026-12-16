@@ -1,0 +1,93 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/contrast/indexes/
+# The contract for the vis.contrast.indexes namespace.
+# MATLAB: +vis/+contrast/+indexes/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: c50interpolated
+    type: function
+    matlab_path: "+vis/+contrast/+indexes/c50interpolated.m"
+    matlab_last_sync_hash: "1c89499e"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "C50INTERPOLATED - find the value of C50 through
+      interpolation". The MATLAB source is the same as
+      vlt.neuro.vision.contrast.indexes.c50interpolated of vhlab-toolbox-
+      matlab (36b9022) apart from package names. vhlab-toolbox-python does not
+      have it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.
+
+  - name: contrastfit2c50
+    type: function
+    matlab_path: "+vis/+contrast/+indexes/contrastfit2c50.m"
+    matlab_last_sync_hash: "1c89499e"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CONTRASTFIT2C50- Compute Half maximum". It began as
+      vlt.neuro.vision.contrast.indexes.contrastfit2c50 of vhlab-toolbox-
+      matlab (36b9022) and has since diverged from it (about 3 differing
+      lines). Portable numerics for contrast indexes; waits for the contrast
+      calculators.
+
+  - name: contrastfit2relativemaximumgain
+    type: function
+    matlab_path: "+vis/+contrast/+indexes/contrastfit2relativemaximumgain.m"
+    matlab_last_sync_hash: "6781de79"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CONTRASTFIT2RELATIVEMAXIMUMGAIN - Compute relative
+      maximum gain". The MATLAB source is the same as
+      vlt.neuro.vision.contrast.indexes.contrastfit2relativemaximumgain of
+      vhlab-toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-
+      python does not have it yet. Port it there (it belongs to vlt) and re-
+      export it here, so there is one Python copy.
+
+  - name: contrastfit2saturationindex
+    type: function
+    matlab_path: "+vis/+contrast/+indexes/contrastfit2saturationindex.m"
+    matlab_last_sync_hash: "e5a93262"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CONTRASTFIT2SATURATIONINDEX - Compute Saturation
+      Index". It began as
+      vlt.neuro.vision.contrast.indexes.contrastfit2saturationindex of vhlab-
+      toolbox-matlab (36b9022) and has since diverged from it (about 2
+      differing lines). Portable numerics for contrast indexes; waits for the
+      contrast calculators.
+
+  - name: contrastfit2sensitivity
+    type: function
+    matlab_path: "+vis/+contrast/+indexes/contrastfit2sensitivity.m"
+    matlab_last_sync_hash: "c59d3fed"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "CONTRASTFIT2SENSITIVITY - Compute contrast
+      sensitivity". It began as
+      vlt.neuro.vision.contrast.indexes.contrastfit2sensitivity of vhlab-
+      toolbox-matlab (36b9022) and has since diverged from it (about 2
+      differing lines). Portable numerics for contrast indexes; waits for the
+      contrast calculators.
+
+  - name: fitindexes
+    type: function
+    matlab_path: "+vis/+contrast/+indexes/fitindexes.m"
+    matlab_last_sync_hash: "6781de79"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "FITINDEXES - compute contrast fit index values from a
+      response structure". The MATLAB source is the same as
+      vlt.neuro.vision.contrast.indexes.fitindexes of vhlab-toolbox-matlab
+      (36b9022) apart from package names. vhlab-toolbox-python does not have
+      it yet. Port it there (it belongs to vlt) and re-export it here, so
+      there is one Python copy.

@@ -1,0 +1,107 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/vis/speed/
+# The contract for the vis.speed namespace.
+# MATLAB: +vis/+speed/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: extract_tuning_curve
+    type: function
+    matlab_path: "+vis/+speed/extract_tuning_curve.m"
+    matlab_last_sync_hash: "b479b9c7"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "EXTRACT_TUNING_CURVE - pull the speed-tuning curve
+      from a tuning curve document". Portable numerics for speed tuning; waits
+      for the speed_tuning calculator.
+
+  - name: fit
+    type: function
+    matlab_path: "+vis/+speed/fit.m"
+    matlab_last_sync_hash: "394c2b6a"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "FIT - Fit two-dimensional Gaussian function to a
+      speed tuning data set.". Portable numerics for speed tuning; waits for
+      the speed_tuning calculator.
+
+  - name: fit_fullspeed
+    type: function
+    matlab_path: "+vis/+speed/fit_fullspeed.m"
+    matlab_last_sync_hash: "394c2b6a"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "FIT_FULLSPEED - Fit a 2D Gaussian with speed
+      parameter (xi=1).". Portable numerics for speed tuning; waits for the
+      speed_tuning calculator.
+
+  - name: fit_nospeed
+    type: function
+    matlab_path: "+vis/+speed/fit_nospeed.m"
+    matlab_last_sync_hash: "394c2b6a"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "FIT_NOSPEED - Fit a 2D Gaussian with no speed
+      parameter (xi=0).". Portable numerics for speed tuning; waits for the
+      speed_tuning calculator.
+
+  - name: fit_priebe_triplet
+    type: function
+    matlab_path: "+vis/+speed/fit_priebe_triplet.m"
+    matlab_last_sync_hash: "b479b9c7"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "FIT_PRIEBE_TRIPLET - fit the three nested Priebe
+      speed-tuning models". Portable numerics for speed tuning; waits for the
+      speed_tuning calculator.
+
+  - name: halfpeakcontour
+    type: function
+    matlab_path: "+vis/+speed/halfpeakcontour.m"
+    matlab_last_sync_hash: "0445dd07"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "HALFPEAKCONTOUR - Compute the half-peak contour of a
+      speed tuning function". Portable numerics for speed tuning; waits for
+      the speed_tuning calculator.
+
+  - name: plottuning
+    type: function
+    matlab_path: "+vis/+speed/plottuning.m"
+    matlab_last_sync_hash: "260e5a98"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "PLOTTUNING - Plot speed tuning". Portable numerics
+      for speed tuning; waits for the speed_tuning calculator.
+
+  - name: speed_nested_f
+    type: function
+    matlab_path: "+vis/+speed/speed_nested_f.m"
+    matlab_last_sync_hash: "bdf8395b"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "SPEED.FIT.SPEED_NESTED_F  Perform F-test on Speed vs.
+      No-Speed models.". Portable numerics for speed tuning; waits for the
+      speed_tuning calculator.
+
+  - name: tuningfunc
+    type: function
+    matlab_path: "+vis/+speed/tuningfunc.m"
+    matlab_last_sync_hash: "dc85a5ad"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "TUNINGFUNC - produce responses given a speed tuning
+      function". It began as vlt.neuro.vision.speed.tuningfunc of vhlab-
+      toolbox-matlab (36b9022) and has since diverged from it (about 10
+      differing lines). Portable numerics for speed tuning; waits for the
+      speed_tuning calculator.

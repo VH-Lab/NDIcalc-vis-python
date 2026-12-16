@@ -1,0 +1,25 @@
+# ndicalc_vis_matlab_python_bridge.yaml - src/ndi/fun/spiketrains/
+# The contract for the ndi.fun.spiketrains namespace.
+# MATLAB: +ndi/+fun/+spiketrains/ in VH-Lab/NDIcalc-vis-matlab
+
+project_metadata:
+  bridge_version: "1.0"
+  naming_policy: "Strict MATLAB Mirror"
+  indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
+  notes: >
+    Nothing of this package is ported yet. Every MATLAB function is recorded
+    here (2026-12-15) so that the bridge is complete and so that a change to
+    any of them in MATLAB is noticed. The MATLAB files were listed and their
+    help lines read; except where an entry says otherwise they were not
+    studied line by line, which is the job of whoever ports them.
+
+functions:
+
+  - name: mean_spike_waveforms
+    type: function
+    matlab_path: "+ndi/+fun/+spiketrains/mean_spike_waveforms.m"
+    matlab_last_sync_hash: "3c482d15"
+    status: porting_deferred
+    decision_log: >
+      MATLAB help line: "MEAN_SPIKE_WAVEFORMS - find mean spike waveforms in a
+      voltage recording". Portable; no Python caller yet.

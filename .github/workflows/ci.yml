@@ -25,6 +25,17 @@ jobs:
         python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
+
+      # The bridge checks compare this repository with NDIcalc-vis-matlab.
+      # Full history: the drift check walks it, and a shallow clone has only
+      # the last commit.
+      - name: Check out NDIcalc-vis-matlab
+        uses: actions/checkout@v4
+        with:
+          repository: VH-Lab/NDIcalc-vis-matlab
+          path: NDIcalc-vis-matlab
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
@@ -54,5 +65,10 @@ jobs:
           pip install "pandas>=2.0" "matplotlib>=3.5" pytest pyyaml tifffile
           pip install --no-deps -e .
 
+      # Strict: NDIcalc-vis-matlab is checked out above, so a bridge check
+      # that cannot find it is a broken job, and must fail instead of skipping.
       - name: Test
+        env:
+          NDICALC_VIS_MATLAB_PATH: ${{ github.workspace }}/NDIcalc-vis-matlab
+          NDICALC_VIS_BRIDGE_CHECK_STRICT: "1"
         run: pytest -v --tb=short
