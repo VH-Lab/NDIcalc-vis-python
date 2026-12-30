@@ -58,9 +58,8 @@ functions:
       time reference is at the onset and time_convert subtracts it. The
       self-test is in tests/test_calc_hartley.py; generate_mock_docs,
       compare_mock_docs and compareStimulusAndSpikes are not methods. NOTE:
-      ndi.time.syncgraph of NDI-python cannot convert times between two
-      elements yet (it has no addunderlyingepochs), so in a real session no
-      presentation is matched.
+      this needs ndi.time.syncgraph.addunderlyingepochs, which NDI-python has
+      since 2026-12-30.
 
   - name: oridir_tuning
     type: class

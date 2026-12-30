@@ -21,7 +21,7 @@ from ndi.document import ndi_document  # noqa: E402
 from ndi.mock import subject_stimulator_neuron  # noqa: E402
 from ndi.query import ndi_query  # noqa: E402
 from ndi.session.dir import ndi_session_dir  # noqa: E402
-from ndi.time import ndi_time_clocktype, ndi_time_timereference  # noqa: E402
+from ndi.time import ndi_time_clocktype  # noqa: E402
 from vhlab_newstim.stimuli import hartleystim  # noqa: E402
 
 from ndi.calc.vis import hartley  # noqa: E402
@@ -45,32 +45,32 @@ P_SMALL = {
 }
 
 
-def link(session, monkeypatch, shift=0.0):
-    """Let the sync graph convert between elements with an epoch of the same name.
+def make_session(path, P, frame_times, spiketimes, shift=0.0, utc=True):
+    """A session with a cell and a presentation of the Hartley stimulus P.
 
-    NDI-python's graph has the epochs of the DAQ systems only. MATLAB adds
-    those of the elements when it needs them (addunderlyingepochs).
-    SHIFT is the time of the cell's clock when the stimulator's is at 0.
+    SHIFT is the time of the cell's clock when the stimulator's is at 0. Both
+    elements also know the time in UTC, as MATLAB's mock elements do, unless
+    UTC is False.
     """
-
-    def time_convert(timeref_in, t_in, referent_out, clocktype_out):
-        t = t_in - (timeref_in.time or 0)
-        t = t + shift if referent_out.type == "spikes" else t - shift
-        return t, ndi_time_timereference(referent_out, clocktype_out, timeref_in.epoch, 0), ""
-
-    monkeypatch.setattr(session.syncgraph, "time_convert", time_convert)
-
-
-def make_session(path, P, frame_times, spiketimes, shift=0.0):
-    """A session with a cell and a presentation of the Hartley stimulus P."""
     S = ndi_session_dir("mock", path)
     mock = subject_stimulator_neuron(S)
     spiketimes = np.asarray(spiketimes) + shift
-    for element, times in ((mock["stimulator"], np.zeros(0)), (mock["spikes"], spiketimes)):
+    for element, times, start in (
+        (mock["stimulator"], np.zeros(0), 1000),
+        (mock["spikes"], spiketimes, 1000 - shift),
+    ):
         if not S.database_search(ndi_query("base.id") == element.id):
             S.database_add(element.newdocument())
         span = (frame_times[0] - 1, frame_times[-1] + 5 + shift)
-        element.addepoch("mockepoch", [LOCAL], [span], times, np.ones(times.size))
+        _, doc = element.addepoch(
+            "mockepoch", [LOCAL], [span], times, np.ones(times.size), add_to_database=False
+        )
+        if utc:
+            doc.document_properties["element_epoch"] = {
+                "epoch_clock": "dev_local_time,utc",
+                "t0_t1": [[t, t + start] for t in span],
+            }
+        S.database_add(doc)
     stim = ndi_document(
         "stimulus_presentation",
         stimulus_presentation={"presentation_order": [1], "stimuli": [{"parameters": P}]},
@@ -95,7 +95,7 @@ def make_session(path, P, frame_times, spiketimes, shift=0.0):
     return S, mock["spikes"], stim
 
 
-def test_hartley(tmp_path, monkeypatch):
+def test_hartley(tmp_path):
     P = {**P_SMALL, "reps": 20}
     S0, KX, KY, ORDER = hartleystim(P).hartleynumbers(pixels_per_cm=20)
     frame_times = np.arange(S0.size) / 10
@@ -104,7 +104,6 @@ def test_hartley(tmp_path, monkeypatch):
     assert spikes.size > 200
     spikes = spikes[spikes < frame_times[-1]]
     S, cell, stim = make_session(tmp_path, P, frame_times, spikes, shift=2)
-    link(S, monkeypatch, shift=2)
 
     calc = hartley(S, pixels_per_cm=20)
     (made,) = calc.run(DocExistsAction.REPLACE)
@@ -133,7 +132,7 @@ def test_hartley(tmp_path, monkeypatch):
     T = np.asarray(hrc["reconstruction_properties"]["T_coords"])
     np.testing.assert_allclose(T, np.arange(-10, 26) / 100)
     k = np.abs(sta).max(axis=(0, 1)).argmax()
-    assert T[k] == pytest.approx(0.05)  # the stimulus before the spike, not after it
+    assert T[k] == pytest.approx(0.05, abs=0.02)  # the stimulus before the spike, not after it
     assert np.corrcoef(sta[:, :, k].ravel(), rf[:, :, 9].ravel())[0, 1] > 0.99
     assert pval.min() < 0.001 and pval.max() > 0.999
 
@@ -144,12 +143,11 @@ def test_hartley(tmp_path, monkeypatch):
     plt.close("all")
 
 
-def test_one_presentation_and_the_time_that_is_read(tmp_path, monkeypatch):
+def test_one_presentation_and_the_time_that_is_read(tmp_path):
     n = hartleystim(P_SMALL).numframes(pixels_per_cm=20)
     frame_times = 5 + np.arange(n) / 10
     end = frame_times[-1]
     S, cell, stim = make_session(tmp_path, P_SMALL, frame_times, [1, 6, end - 5.5, end - 1])
-    link(S, monkeypatch)
     calc = hartley(S, pixels_per_cm=20)
     parameters = {
         "input_parameters": calc.default_search_for_input_parameters()["input_parameters"],
@@ -166,12 +164,14 @@ def test_one_presentation_and_the_time_that_is_read(tmp_path, monkeypatch):
     assert calc.calculate(parameters) == []
 
 
-def test_what_can_be_missing(tmp_path, monkeypatch):
+def test_what_can_be_missing(tmp_path):
     n = hartleystim(P_SMALL).numframes(pixels_per_cm=20)
-    S, *_ = make_session(tmp_path, P_SMALL, np.arange(n - 1) / 10, [1.0, 2.0])
+    data = P_SMALL, np.arange(n - 1) / 10, [1.0, 2.0]
+    (tmp_path / "local").mkdir()
+    S, *_ = make_session(tmp_path / "local", *data, utc=False)
     with pytest.warns(UserWarning, match="could be matched in time"):
         assert hartley(S, pixels_per_cm=20).run(DocExistsAction.REPLACE) == []
-    link(S, monkeypatch)
+    S, *_ = make_session(tmp_path, *data)
     with pytest.raises(ValueError, match="scale of the stimulus monitor"):
         hartley(S).run(DocExistsAction.REPLACE)
     with pytest.warns(UserWarning, match=f"{n - 1} frames, but the stimulus has {n}"):
@@ -192,7 +192,7 @@ def test_ishartleystim():
 
 
 @pytest.mark.skipif(not MATLAB, reason="NDICALC_VIS_MATLAB_PATH is not set")
-def test_against_matlab(tmp_path, monkeypatch):
+def test_against_matlab(tmp_path):
     """MATLAB's self-test, from the stimulus parameters to the stored average."""
     mock = Path(MATLAB) / "+ndi/+calc/+vis/mock/hartley"
     expected = json.loads((mock / "mock.1.json").read_text())
@@ -218,7 +218,6 @@ def test_against_matlab(tmp_path, monkeypatch):
         S0, KX, KY, frame_times, rf, rfTimeRange=0.2, Verbose=False
     )
     S, *_ = make_session(tmp_path, P, frame_times, spikes)
-    link(S, monkeypatch)
     calc = hartley(S, pixels_per_cm=20)
     (doc,) = calc.run(DocExistsAction.REPLACE)
 

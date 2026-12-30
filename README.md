@@ -35,9 +35,8 @@ calc.plot(docs[0])
 ```
 
 `hartley` needs the scale of the stimulus monitor, which is not stored with the
-stimulus. It also needs NDI-python to convert times between a stimulator and a
-cell, which NDI-python cannot do yet: until it can, `hartley` warns that no
-presentation could be matched, and makes no document.
+stimulus. It warns if it finds Hartley stimuli but cannot match any of them in
+time to the cell.
 
 The other calculators of NDIcalc-vis-matlab are not ported yet. The functions
 under these calculators are in `vis.speed`, `vis.speed.bootstrap` and
