@@ -354,15 +354,27 @@ functions:
   - name: oridir_vectorindexes
     type: function
     matlab_path: "+vis/+oridir/+index/oridir_vectorindexes.m"
-    matlab_last_sync_hash: "3c9b1fdd"
+    matlab_last_sync_hash: "836cd5f"
     status: porting_deferred
     decision_log: >
       MATLAB help line: "ORIDIR_VECTORINDEX - compute orientation/direction
       vector indexes". It began as
       vlt.neuro.vision.oridir.index.oridir_vectorindexes of vhlab-toolbox-
-      matlab (36b9022) and has since diverged from it (about 14 differing
-      lines). vhlab-toolbox-python has
+      matlab (36b9022) and has since diverged from it. vhlab-toolbox-python has
       vlt.neuro.vision.oridir.index.oridir_vectorindexes
       (vlt/neuro/vision/oridir/index/oridir_vectorindexes.py), a port of the
       ORIGINAL, which is not this version: the differences have to be ported,
       here or there.
+      Diff 3c9b1fdd..836cd5f read 2026-12-30; there is no port here, so no
+      code had to follow. Two commits. (1) c8b8c6f: the angles are wrapped to
+      [0, 360) and sorted with their responses
+      (vis.oridir.index.normalize_respstruct), and a curve is orientation-only
+      if its angles span less than 180 degrees
+      (vis.oridir.index.angular_span), no longer if max(angles) <= 180. The
+      vlt version, in MATLAB and in Python, does not do this, so it is one more
+      difference to port. (2) 836cd5f: ot_pref is now the angle of the
+      doubled-angle vector halved, in degrees in [0, 180); before, it was twice
+      the preferred orientation (NDIcalc-vis-matlab issue 129). The same fix
+      is VH-Lab/vhlab-toolbox-matlab pull request 164 and
+      VH-Lab/vhlab-toolbox-python pull request 32. Stored values computed
+      before it must be recomputed, not halved.
