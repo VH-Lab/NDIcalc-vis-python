@@ -95,7 +95,7 @@ functions:
   - name: speed_tuning
     type: class
     matlab_path: "+ndi/+calc/+vis/speed_tuning.m"
-    matlab_last_sync_hash: "b479b9c7"
+    matlab_last_sync_hash: "263e8de8"
     inherits: "ndi.calc.tuning_fit"
     status: porting_deferred
     decision_log: >
@@ -106,6 +106,12 @@ functions:
       repository cannot add to it until NDI-python opens ndi.calc for
       extension (or the calculators get another home). NDI-python already has
       the base classes (ndi.calculator, ndi.calc.tuning_fit).
+      Diff b479b9c7..263e8de8 read 2026-12-30; there is no port, so nothing had
+      to follow. It changes only the mock data of the self-tests
+      (generate_mock_parameters): sigma_sf and sigma_tf are divided by log(10)
+      and the responses come from vis.speed.tuningfunc, so that the mock
+      responses stay as they were when tuningfunc used natural logarithms. The
+      calculation itself is unchanged.
 
   - name: speed_tuning_bootstrap
     type: class
