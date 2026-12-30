@@ -47,6 +47,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/main.zip"
           pip install "pandas>=2.0" "matplotlib>=3.5" pytest pyyaml tifffile
+          pip install --no-deps "vhlab_newstim @ https://github.com/VH-Lab/vhlab-NewStim-python/archive/refs/heads/main.zip"
           pip install --no-deps -e .
 
       # Strict: NDIcalc-vis-matlab is checked out above, so a bridge check

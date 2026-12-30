@@ -132,22 +132,25 @@ functions:
   - name: bootstrapTable
     matlab_path: "+vis/+oridir/+cellmap/bootstrapTable.m"
     matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
+    python_path: "vis/oridir/cellmap/bootstraps.py"
     decision_log: >
-      Reads the 'orientation_direction_tuning_bootstrap' documents and
-      their binary fit files. Portable; no Python caller yet.
+      Same columns, in a DataFrame. Reads
+      'orientation_direction_tuning_bootstrap' documents. MATLAB name/value
+      options are keyword-only arguments under the same names.
 
   - name: fitParams2indexes
     matlab_path: "+vis/+oridir/+cellmap/fitParams2indexes.m"
     matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
-    decision_log: "Used by bootstrapTable; ports with it."
+    python_path: "vis/oridir/cellmap/bootstraps.py"
+    decision_log: >
+      Same indexes, one row for each fit.
 
   - name: readBinaryDoc
     matlab_path: "+vis/+oridir/+cellmap/readBinaryDoc.m"
     matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
-    decision_log: "Used by bootstrapTable; ports with it."
+    python_path: "vis/oridir/cellmap/bootstraps.py"
+    decision_log: >
+      Same matrix, read with NDI-python's readngrid.
 
   - name: stackData
     matlab_path: "+vis/+oridir/+cellmap/stackData.m"

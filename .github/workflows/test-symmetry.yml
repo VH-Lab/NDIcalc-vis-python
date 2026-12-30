@@ -94,6 +94,7 @@ jobs:
           if git ls-remote --exit-code --heads "$did" claude/index-numeric-types >/dev/null; then
             pip install --no-deps --force-reinstall "did @ $did/archive/refs/heads/claude/index-numeric-types.zip"
           fi
+          pip install --no-deps "vhlab_newstim @ https://github.com/VH-Lab/vhlab-NewStim-python/archive/refs/heads/main.zip"
           pip install --no-deps -e .
 
       - name: "Stage 1: MATLAB makeArtifacts"
