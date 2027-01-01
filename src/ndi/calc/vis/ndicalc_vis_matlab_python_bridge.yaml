@@ -7,11 +7,12 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    speed_tuning, speed_tuning_bootstrap and hartley ported 2026-12-30. The
+    folder is found by the ndi.calc package of NDI-python, which looks for
+    ndi/calc/<name> in every installed package
+    (Waltham-Data-Science/NDI-python#383). The functions that are not ported
+    are recorded so that a change to any of them in MATLAB is noticed; their
+    files were not studied line by line.
 
 functions:
 
@@ -24,12 +25,7 @@ functions:
     decision_log: >
       MATLAB help line: "CONTRAST_TUNING - a contrast_sensitivity
       demonstration of an ndi.calculator object". An ndi.calculator. NOT
-      STARTED, and blocked on a decision: in Python this class would be
-      ndi.calc.vis.<name>, inside the `ndi` package that NDI-python owns as a
-      regular package, so this repository cannot add to it until NDI-python
-      opens ndi.calc for extension (or the calculators get another home). NDI-
-      python already has the base classes (ndi.calculator,
-      ndi.calc.tuning_fit).
+      STARTED; it can be written beside speed.py.
 
   - name: contrast_tuning
     type: class
@@ -38,28 +34,32 @@ functions:
     inherits: "ndi.calc.tuning_fit"
     status: porting_deferred
     decision_log: >
-      MATLAB help line: "CONTRAST_TUNING - a contrast_tuning demonstration of
-      an ndi.calculator object". An ndi.calculator. NOT STARTED, and blocked
-      on a decision: in Python this class would be ndi.calc.vis.<name>, inside
-      the `ndi` package that NDI-python owns as a regular package, so this
-      repository cannot add to it until NDI-python opens ndi.calc for
-      extension (or the calculators get another home). NDI-python already has
-      the base classes (ndi.calculator, ndi.calc.tuning_fit).
+      MATLAB help line: "CONTRAST_TUNING - a contrast_tuning demonstration
+      of an ndi.calculator object". An ndi.calculator. NOT STARTED; it can
+      be written beside speed.py.
 
   - name: hartley
     type: class
     matlab_path: "+ndi/+calc/+vis/hartley.m"
     matlab_last_sync_hash: "6b5752fa"
     inherits: "ndi.calculator"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/hartley.py"
     decision_log: >
-      MATLAB help line: "HARTLEY - a hartley demonstration of an
-      ndi.calculator object". An ndi.calculator. NOT STARTED, and blocked on a
-      decision: in Python this class would be ndi.calc.vis.<name>, inside the
-      `ndi` package that NDI-python owns as a regular package, so this
-      repository cannot add to it until NDI-python opens ndi.calc for
-      extension (or the calculators get another home). NDI-python already has
-      the base classes (ndi.calculator, ndi.calc.tuning_fit).
+      Same documents and files. The Hartley numbers come from hartleystim of
+      vhlab-NewStim-python, and equal MATLAB's for all 16800 frames of the
+      self-test; so does the average. pixels_per_cm, a global variable of
+      NewStim in MATLAB, is an argument of the constructor. DIFFERENCES:
+      there is a warning if the number of frames does not agree with the
+      stimulus (with a wrong pixels_per_cm MATLAB would go on without one),
+      and one if no presentation could be matched in time to the element. In
+      the name of the JSON file, characters that Windows does not allow are
+      replaced. KEPT FROM MATLAB: the spikes are read from 0 to offset-onset
+      on the clock of the stimulus, not from onset to offset, because the
+      time reference is at the onset and time_convert subtracts it. The
+      self-test is in tests/test_calc_hartley.py; generate_mock_docs,
+      compare_mock_docs and compareStimulusAndSpikes are not methods. NOTE:
+      this needs ndi.time.syncgraph.addunderlyingepochs, which NDI-python has
+      since 2026-12-30.
 
   - name: oridir_tuning
     type: class
@@ -69,12 +69,7 @@ functions:
     status: porting_deferred
     decision_log: >
       MATLAB help line: "oridir_tuning - ndi.calculator object that". An
-      ndi.calculator. NOT STARTED, and blocked on a decision: in Python this
-      class would be ndi.calc.vis.<name>, inside the `ndi` package that NDI-
-      python owns as a regular package, so this repository cannot add to it
-      until NDI-python opens ndi.calc for extension (or the calculators get
-      another home). NDI-python already has the base classes (ndi.calculator,
-      ndi.calc.tuning_fit).
+      ndi.calculator. NOT STARTED; it can be written beside speed.py.
 
   - name: spatial_frequency_tuning
     type: class
@@ -83,51 +78,33 @@ functions:
     inherits: "ndi.calc.tuning_fit"
     status: porting_deferred
     decision_log: >
-      MATLAB help line: "SPATIAL_FREQUENCY_TUNING - a spatial_frequency_tuning
-      demonstration of an ndi.calculator object". An ndi.calculator. NOT
-      STARTED, and blocked on a decision: in Python this class would be
-      ndi.calc.vis.<name>, inside the `ndi` package that NDI-python owns as a
-      regular package, so this repository cannot add to it until NDI-python
-      opens ndi.calc for extension (or the calculators get another home). NDI-
-      python already has the base classes (ndi.calculator,
-      ndi.calc.tuning_fit).
+      MATLAB help line: "SPATIAL_FREQUENCY_TUNING - a
+      spatial_frequency_tuning demonstration of an ndi.calculator object".
+      An ndi.calculator. NOT STARTED; it can be written beside speed.py.
 
   - name: speed_tuning
     type: class
     matlab_path: "+ndi/+calc/+vis/speed_tuning.m"
     matlab_last_sync_hash: "263e8de8"
     inherits: "ndi.calc.tuning_fit"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/speed.py"
     decision_log: >
-      MATLAB help line: "SPEED_TUNING - a speed_tuning demonstration of an
-      ndi.calculator object". An ndi.calculator. NOT STARTED, and blocked on a
-      decision: in Python this class would be ndi.calc.vis.<name>, inside the
-      `ndi` package that NDI-python owns as a regular package, so this
-      repository cannot add to it until NDI-python opens ndi.calc for
-      extension (or the calculators get another home). NDI-python already has
-      the base classes (ndi.calculator, ndi.calc.tuning_fit).
-      Diff b479b9c7..263e8de8 read 2026-12-30; there is no port, so nothing had
-      to follow. It changes only the mock data of the self-tests
-      (generate_mock_parameters): sigma_sf and sigma_tf are divided by log(10)
-      and the responses come from vis.speed.tuningfunc, so that the mock
-      responses stay as they were when tuningfunc used natural logarithms. The
-      calculation itself is unchanged.
+      Same documents. plot takes a matplotlib figure. The responses and fits
+      of MATLAB's 18 self-tests are in tests/test_calc_speed.py;
+      generate_mock_parameters makes the same mock cells.
 
   - name: speed_tuning_bootstrap
     type: class
     matlab_path: "+ndi/+calc/+vis/speed_tuning_bootstrap.m"
     matlab_last_sync_hash: "aaa24d51"
     inherits: "ndi.calc.tuning_fit"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/speed.py"
     decision_log: >
-      MATLAB help line: "SPEED_TUNING_BOOTSTRAP - bootstrap the speed-tuning
-      fit and derive coupling indexes". An ndi.calculator. NOT STARTED, and
-      blocked on a decision: in Python this class would be
-      ndi.calc.vis.<name>, inside the `ndi` package that NDI-python owns as a
-      regular package, so this repository cannot add to it until NDI-python
-      opens ndi.calc for extension (or the calculators get another home). NDI-
-      python already has the base classes (ndi.calculator,
-      ndi.calc.tuning_fit).
+      Same documents, file and options. useParallel has an effect only if
+      the attribute parallel of the calculator is set to True, because
+      Python has no pool that is already open. plot takes matplotlib axes.
+      MATLAB name/value options are keyword-only arguments under the same
+      names.
 
   - name: temporal_frequency_tuning
     type: class
@@ -137,10 +114,5 @@ functions:
     status: porting_deferred
     decision_log: >
       MATLAB help line: "TEMPORAL_FREQUENCY_TUNING - a
-      temporal_frequency_tuning demonstration of an ndi.calculator object". An
-      ndi.calculator. NOT STARTED, and blocked on a decision: in Python this
-      class would be ndi.calc.vis.<name>, inside the `ndi` package that NDI-
-      python owns as a regular package, so this repository cannot add to it
-      until NDI-python opens ndi.calc for extension (or the calculators get
-      another home). NDI-python already has the base classes (ndi.calculator,
-      ndi.calc.tuning_fit).
+      temporal_frequency_tuning demonstration of an ndi.calculator object".
+      An ndi.calculator. NOT STARTED; it can be written beside speed.py.

@@ -20,6 +20,7 @@ Python-specific Notes:
     probes). Figures are matplotlib figures.
 """
 
+from .bootstraps import bootstrapTable, fitParams2indexes, readBinaryDoc
 from .plots import (
     angleColors,
     cumulativeHistogram,
@@ -40,14 +41,17 @@ from .tables import (
 __all__ = [
     "angleColors",
     "assembleFieldTable",
+    "bootstrapTable",
     "chooseField",
     "cumulativeHistogram",
     "drawBarsAndArrows",
     "epochConditions",
     "fieldChoices",
     "fieldData",
+    "fitParams2indexes",
     "fitTable",
     "plotField",
     "plotSymbols",
+    "readBinaryDoc",
     "tuningCurveEpochs",
 ]

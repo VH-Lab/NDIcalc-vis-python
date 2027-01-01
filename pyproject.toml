@@ -17,6 +17,8 @@ dependencies = [
     "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/main.zip",
     # vis.oridir calls vlt directly; the same URL as in NDI-python
     "vhlab-toolbox-python @ https://github.com/VH-Lab/vhlab-toolbox-python/archive/refs/heads/main.zip",
+    # ndi.calc.vis.hartley needs to know which images a Hartley stimulus showed
+    "vhlab_newstim @ https://github.com/VH-Lab/vhlab-NewStim-python/archive/refs/heads/main.zip",
     "numpy>=1.20.0",
     "scipy",
     "pandas>=2.0",
@@ -41,6 +43,11 @@ allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vis"]
+
+# ndi.calc.vis goes into the folder of NDI-python's ndi.calc, so there must be
+# no __init__.py in src/ndi or src/ndi/calc.
+[tool.hatch.build.targets.wheel.force-include]
+"src/ndi/calc/vis" = "ndi/calc/vis"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

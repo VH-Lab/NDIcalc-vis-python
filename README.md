@@ -15,8 +15,37 @@ the subpackage you want (`import vis.oridir.cellmap`).
 
 ## What is here
 
-So far, one package: **`vis.oridir.cellmap`**, the viewers and table readers for
-orientation / direction selectivity in a two-photon imaging field.
+### Calculators
+
+They run on an NDI session and add their results to its database.
+
+| Calculator | What it does |
+|---|---|
+| `ndi.calc.vis.speed_tuning(S)` | fits the speed tuning model of Priebe et al. (2006) to responses to spatial and temporal frequency |
+| `ndi.calc.vis.speed_tuning_bootstrap(S)` | bootstraps that fit, and classifies cells as separable or speed tuned |
+| `ndi.calc.vis.hartley(S, pixels_per_cm=...)` | receptive fields by reverse correlation with Hartley stimuli |
+
+```python
+from ndi.app.appdoc import DocExistsAction
+from ndi.calc.vis import speed_tuning
+
+calc = speed_tuning(S)
+docs = calc.run(DocExistsAction.REPLACE)
+calc.plot(docs[0])
+```
+
+`hartley` needs the scale of the stimulus monitor, which is not stored with the
+stimulus. It warns if it finds Hartley stimuli but cannot match any of them in
+time to the cell.
+
+The other calculators of NDIcalc-vis-matlab are not ported yet. The functions
+under these calculators are in `vis.speed`, `vis.speed.bootstrap` and
+`vis.revcorr`.
+
+### `vis.oridir.cellmap`
+
+The viewers and table readers for orientation / direction selectivity in a
+two-photon imaging field.
 
 | Function | What it does |
 |---|---|
@@ -27,14 +56,13 @@ orientation / direction selectivity in a two-photon imaging field.
 | `fieldData(S, Epoch=...)` | the fits of one field, with the position of each cell |
 | `plotField(S, Epoch=...)` | the field image with a bar at each cell's preferred orientation and an arrow for direction-selective cells |
 | `plotSymbols`, `drawBarsAndArrows`, `angleColors` | the drawing underneath `plotField` |
+| `bootstrapTable(S)` | the bootstrapped orientation / direction fits of a session, one row per cell and recording |
 | `cumulativeHistogram(ax, values, names)` | cumulative histograms of groups of values |
 
 These read documents and draw. None of them computes or stores a result: the
 fits are computed elsewhere (by the NDI calculators, or imported with a
 dataset) and are read here as stored. Angles are as stored; for the dataset of
 Li et al. (2008) they are compass degrees relative to the animal (0 is up).
-
-The calculators themselves (`ndi.calc.vis.*`) are not ported yet.
 
 ## Install
 
@@ -70,9 +98,8 @@ fig, cells, image = cellmap.plotField(S, Epoch="t00004")
 - Figures are matplotlib figures. The depth color map is `viridis`
   (MATLAB: `parula`).
 
-Each function's entry in
-`src/vis/oridir/cellmap/ndicalc_vis_matlab_python_bridge.yaml` records the MATLAB
-commit it was ported from and any difference.
+Each package has a file `ndicalc_vis_matlab_python_bridge.yaml` beside its code. It
+records the MATLAB commit each function was ported from and any difference.
 
 ## Development
 
