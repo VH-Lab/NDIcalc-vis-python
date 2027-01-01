@@ -16,6 +16,7 @@ from ndi.query import ndi_query
 from vis.oridir import doublegaussianfunc
 from vis.oridir.index import oridir_fitindexes, oridir_vectorindexes
 from vis.speed.curves import _by_stimulus
+from vis.tuningcurve_significance import tuningcurve_significance
 
 from .speed import _plain
 
@@ -126,7 +127,6 @@ class oridir_tuning(ndi_calc_tuning__fit):  # noqa: N801
             The document, or None, with a warning, if the mean response to a
             stimulus is NaN.
         """
-        from vhlib.response_stats.neural_response_significance import neural_response_significance
         from vlt.data.cellarray2mat import cellarray2mat
 
         found = self._session.database_search(
@@ -158,10 +158,7 @@ class oridir_tuning(ndi_calc_tuning__fit):  # noqa: N801
         response = {"curve": np.vstack([directions, mean, stddev, stderr]), "ind": individual}
         vi = oridir_vectorindexes(response)
         fi = oridir_fitindexes(response)
-        blank = control[0]
-        across_stims, across_stims_blank = neural_response_significance(
-            {"ind": [v[~np.isnan(v)] for v in individual], "blankind": blank[~np.isnan(blank)]}
-        )
+        across_stims, across_stims_blank = tuningcurve_significance(tuning_doc)
 
         properties = {
             "properties": {
