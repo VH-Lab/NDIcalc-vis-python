@@ -7,11 +7,7 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Ported 2026-12-30.
 
 functions:
 
@@ -19,7 +15,13 @@ functions:
     type: function
     matlab_path: "+vis/+oridir/+fit/doublegaussian.m"
     matlab_last_sync_hash: "0d459f97"
-    status: porting_deferred
+    python_path: "vis/oridir/fit/gaussians.py"
     decision_log: >
-      MATLAB help line: "DOUBLEGAUSSIAN - perform a double gaussian fit for
-      stimulus direction". Portable; waits for the oridir_tuning calculator.
+      Same model, bounds and starting points. The fit is
+      scipy.optimize.least_squares where MATLAB uses the Curve Fitting
+      Toolbox, so results agree to the tolerance of the fits; this was not
+      compared against MATLAB output, only against curves of known parameters.
+      A starting point outside the bounds is moved to the nearest bound. If no
+      starting point can be fit (e.g. all responses equal), ValueError is
+      raised. P is [Rsp Rp Rn Op sigm], the order the MATLAB code returns; its
+      help text lists [Rsp Rp Op sigm Rn].

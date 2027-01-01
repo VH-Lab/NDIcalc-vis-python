@@ -7,13 +7,20 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
+    Ported 2026-12-30: angular_span, normalize_respstruct, oridir_fitindexes.
+    The rest is not ported yet. Every MATLAB function is recorded here (2026-12-15) so that the bridge is complete and so that a change to
     any of them in MATLAB is noticed. The MATLAB files were listed and their
     help lines read; except where an entry says otherwise they were not
     studied line by line, which is the job of whoever ports them.
 
 functions:
+
+  - name: angular_span
+    type: function
+    matlab_path: "+vis/+oridir/+index/angular_span.m"
+    matlab_last_sync_hash: "c8b8c6f8"
+    python_path: "vis/oridir/index/angles.py"
+    decision_log: "Same results. Returns a float."
 
   - name: compute_circularvariance
     type: function
@@ -326,20 +333,29 @@ functions:
       Port it there (it belongs to vlt) and re-export it here, so there is one
       Python copy.
 
+  - name: normalize_respstruct
+    type: function
+    matlab_path: "+vis/+oridir/+index/normalize_respstruct.m"
+    matlab_last_sync_hash: "c8b8c6f8"
+    python_path: "vis/oridir/index/angles.py"
+    decision_log: >
+      Same results. RESPSTRUCT is a dict and the caller's is not changed; `ind`
+      is returned as a list. Duplicate angles raise ValueError where MATLAB
+      raises vis:oridir:index:normalize_respstruct:DuplicateAngles.
+
   - name: oridir_fitindexes
     type: function
     matlab_path: "+vis/+oridir/+index/oridir_fitindexes.m"
-    matlab_last_sync_hash: "9fa76a25"
-    status: porting_deferred
+    matlab_last_sync_hash: "c8b8c6f8"
+    python_path: "vis/oridir/index/fitindexes.py"
     decision_log: >
-      MATLAB help line: "ORIDIR_FITINDEXES - compute orientation/direction
-      fits, index values". It began as
-      vlt.neuro.vision.oridir.index.oridir_fitindexes of vhlab-toolbox-matlab
-      (36b9022) and has since diverged from it (about 26 differing lines).
-      vhlab-toolbox-python has vlt.neuro.vision.oridir.index.oridir_fitindexes
-      (vlt/neuro/vision/oridir/index/oridir_fitindexes.py), a port of the
-      ORIGINAL, which is not this version: the differences have to be ported,
-      here or there.
+      Same fields, in a dict. This is the +vis version: it normalizes the
+      angles and fits with vis.oridir.fit.doublegaussian.
+      vlt.neuro.vision.oridir.index.oridir_fitindexes of vhlab-toolbox-python
+      is a port of the older vlt version, which fits with otfit_carandini. The
+      indexes come from vlt (fit2fitoi and the others), as in MATLAB. Fitted
+      values agree with MATLAB to the tolerance of the fits; see
+      doublegaussian.
 
   - name: oridir_fitindexes_classic
     type: function
@@ -354,15 +370,27 @@ functions:
   - name: oridir_vectorindexes
     type: function
     matlab_path: "+vis/+oridir/+index/oridir_vectorindexes.m"
-    matlab_last_sync_hash: "3c9b1fdd"
+    matlab_last_sync_hash: "836cd5f"
     status: porting_deferred
     decision_log: >
       MATLAB help line: "ORIDIR_VECTORINDEX - compute orientation/direction
       vector indexes". It began as
       vlt.neuro.vision.oridir.index.oridir_vectorindexes of vhlab-toolbox-
-      matlab (36b9022) and has since diverged from it (about 14 differing
-      lines). vhlab-toolbox-python has
+      matlab (36b9022) and has since diverged from it. vhlab-toolbox-python has
       vlt.neuro.vision.oridir.index.oridir_vectorindexes
       (vlt/neuro/vision/oridir/index/oridir_vectorindexes.py), a port of the
       ORIGINAL, which is not this version: the differences have to be ported,
       here or there.
+      Diff 3c9b1fdd..836cd5f read 2026-12-30; there is no port here, so no
+      code had to follow. Two commits. (1) c8b8c6f: the angles are wrapped to
+      [0, 360) and sorted with their responses
+      (vis.oridir.index.normalize_respstruct), and a curve is orientation-only
+      if its angles span less than 180 degrees
+      (vis.oridir.index.angular_span), no longer if max(angles) <= 180. The
+      vlt version, in MATLAB and in Python, does not do this, so it is one more
+      difference to port; both functions it needs are in this package. (2) 836cd5f: ot_pref is now the angle of the
+      doubled-angle vector halved, in degrees in [0, 180); before, it was twice
+      the preferred orientation (NDIcalc-vis-matlab issue 129). The same fix
+      is VH-Lab/vhlab-toolbox-matlab pull request 164 and
+      VH-Lab/vhlab-toolbox-python pull request 32. Stored values computed
+      before it must be recomputed, not halved.

@@ -3,6 +3,6 @@
 MATLAB equivalent: ``+vis/+oridir``
 """
 
-from . import cellmap
+from . import cellmap, fit, index
 
-__all__ = ["cellmap"]
+__all__ = ["cellmap", "fit", "index"]

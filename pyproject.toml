@@ -15,7 +15,10 @@ dependencies = [
     # branch, fetched over plain HTTPS, as NDI-python does for its own
     # siblings (no system git needed).
     "ndi @ https://github.com/Waltham-Data-Science/NDI-python/archive/refs/heads/main.zip",
+    # vis.oridir calls vlt directly; the same URL as in NDI-python
+    "vhlab-toolbox-python @ https://github.com/VH-Lab/vhlab-toolbox-python/archive/refs/heads/main.zip",
     "numpy>=1.20.0",
+    "scipy",
     "pandas>=2.0",
     "matplotlib>=3.5",
 ]
