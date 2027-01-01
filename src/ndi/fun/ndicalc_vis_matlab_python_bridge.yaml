@@ -7,11 +7,9 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Every MATLAB function is recorded here. ndi.fun is a package of
+    NDI-python, so a function here is a module of its own name: from
+    ndi.fun.labelPlottedLine import labelPlottedLine.
 
 functions:
 
@@ -19,22 +17,23 @@ functions:
     type: function
     matlab_path: "+ndi/+fun/checkCalcDirectory.m"
     matlab_last_sync_hash: "1d1c5b57"
-    status: porting_deferred
+    status: ported_differently
     decision_log: >
-      MATLAB help line: "CHECKCALCDIRECTORY - check that NDI can discover this
-      calculator package". Checks that NDI-matlab's path search finds this
-      calculator package. NDI-python finds calculator packages through the
-      `ndi.calc` entry point instead (ndi.fun.find_calc_directories), so a
-      Python check would test that mechanism; nobody has written one.
+      MATLAB checks that the toolbox is in a folder beside NDI-matlab, where
+      NDI looks for calculators. NDI-python finds them through the
+      `ndi.calc` entry point of the installed package
+      (ndi.fun.find_calc_directories), so there is no folder to check.
 
   - name: labelPlottedLine
     type: function
     matlab_path: "+ndi/+fun/labelPlottedLine.m"
     matlab_last_sync_hash: "b8e7a18e"
-    status: porting_deferred
+    python_path: "ndi/fun/labelPlottedLine.py"
     decision_log: >
-      MATLAB help line: "LABELPLOTTEDLINE - name a plotted line so a reader
-      can identify it". No Python caller yet.
+      Sets the label that a legend shows. matplotlib has no data tips, so
+      that part of MATLAB's function is left out. It is a module of its own
+      name, because ndi.fun is a package of NDI-python. Tests are in
+      tests/test_fun.py.
 
   - name: ndiCalcVisPath
     type: function
@@ -66,9 +65,11 @@ functions:
     type: function
     matlab_path: "+ndi/+fun/progressReporter.m"
     matlab_last_sync_hash: "b8e7a18e"
-    status: porting_deferred
+    status: ported_differently
     decision_log: >
-      MATLAB help line: "PROGRESSREPORTER - a progress bar that is always safe
-      to call". A progress bar that is safe to call with or without a display.
-      NDI-python has ndi.gui.component.ProgressBarWindow, which is silent
-      without a display; whether that covers this is not checked.
+      In MATLAB it makes a function that draws progress in a
+      ProgressBarWindow, or does nothing without a display. NDI-python's
+      ndi.gui.component.ProgressBarWindow is itself silent without a
+      display. The functions of vis.revcorr take a function of the fraction
+      done as progressFcn, as in MATLAB, and the caller connects the two.
+      The hartley calculator shows no bar in Python.

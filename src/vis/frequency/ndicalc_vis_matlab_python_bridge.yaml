@@ -7,11 +7,8 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Ported 2027-01-01. The fits are compared with the stored results of
+    MATLAB's self-tests in tests/test_calc_frequency.py.
 
 functions:
 
@@ -19,121 +16,116 @@ functions:
     type: function
     matlab_path: "+vis/+frequency/bandwidth.m"
     matlab_last_sync_hash: "afd9bd92"
-    status: porting_deferred
+    python_path: "vis/frequency/__init__.py"
     decision_log: >
-      MATLAB help line: "BANDWIDTH - calculate the bandwidth between two
-      frequencies". The MATLAB source is the same as vlt.math.bandwidth of
-      vhlab-toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-
-      python does not have it yet. Port it there (it belongs to vlt) and re-
-      export it here, so there is one Python copy.
+      The function vlt.math.bandwidth of vhlab-toolbox-python, exported here
+      under this name. In MATLAB the two are the same code apart from package
+      names and comments.
 
   - name: compute_halfwidth
     type: function
     matlab_path: "+vis/+frequency/compute_halfwidth.m"
     matlab_last_sync_hash: "fe5d3b71"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_HALFWIDTH - find where signal reaches
-      maximum, 1/2 on left side, 1/2 on right side". Portable numerics for
-      spatial / temporal frequency tuning; waits for the frequency
-      calculators.
+      Same results, as a tuple of floats.
 
   - name: compute_halfwidth_interp
     type: function
     matlab_path: "+vis/+frequency/compute_halfwidth_interp.m"
     matlab_last_sync_hash: "92fa8b5e"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_HALFWIDTH_INTERP - find the half-maximum
-      points either side of the peak". Portable numerics for spatial /
-      temporal frequency tuning; waits for the frequency calculators.
+      Same results, as a tuple of floats. It calls
+      vis.oridir.index.compute_fwhh, as in MATLAB.
 
   - name: dog
     type: function
     matlab_path: "+vis/+frequency/dog.m"
     matlab_last_sync_hash: "fe5d3b71"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "DOG - difference of gaussians". Portable numerics for
-      spatial / temporal frequency tuning; waits for the frequency
-      calculators.
+      Same function.
 
   - name: dog_error
     type: function
     matlab_path: "+vis/+frequency/dog_error.m"
     matlab_last_sync_hash: "5e9aa834"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "DOG_ERROR computes squared error of difference of
-      gaussians to data". Portable numerics for spatial / temporal frequency
-      tuning; waits for the frequency calculators.
+      Same error. x and y may have any shape; MATLAB needs row vectors. As in
+      MATLAB, the order of the parameters is not that of dog, and the baseline
+      comes first.
 
   - name: dog_fit
     type: function
     matlab_path: "+vis/+frequency/dog_fit.m"
     matlab_last_sync_hash: "b8e7a18e"
-    status: porting_deferred
+    python_path: "vis/frequency/fits.py"
     decision_log: >
-      MATLAB help line: "DOG_FIT - perform a difference of gaussians fit".
-      Portable numerics for spatial / temporal frequency tuning; waits for the
-      frequency calculators.
+      Same start points, limits and weights. scipy.optimize.least_squares with
+      an analytic Jacobian replaces fit of the Curve Fitting Toolbox. The
+      weighted squared error is at most MATLAB's (times 1+1e-6) in all 30
+      self-tests of the frequency calculators. The extra random starts are the
+      same numbers as in MATLAB for the same RandomSeed. It raises a
+      ValueError if all frequencies are equal.
 
   - name: movshon2005_cells
     type: function
     matlab_path: "+vis/+frequency/movshon2005_cells.m"
     matlab_last_sync_hash: "e8a45c60"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "MOVSHON2005_CELLS - reproduced data from 2 examples
-      cells from Movshon et al". Portable numerics for spatial / temporal
-      frequency tuning; waits for the frequency calculators.
+      Same numbers.
 
   - name: movshon2005_fit
     type: function
     matlab_path: "+vis/+frequency/movshon2005_fit.m"
     matlab_last_sync_hash: "3a4aadaf"
-    status: porting_deferred
+    python_path: "vis/frequency/fits.py"
     decision_log: >
-      MATLAB help line: "MOVSHON2005_FIT - fit a Movshen et al. 2005 frequency
-      response function". Portable numerics for spatial / temporal frequency
-      tuning; waits for the frequency calculators.
+      Same start points and limits. scipy.optimize.least_squares with an
+      analytic Jacobian replaces lsqcurvefit. The squared error is at most
+      MATLAB's (times 1+1e-6) in all 30 self-tests of the frequency
+      calculators. MATLAB's 'USEC' is useC.
 
   - name: movshon2005_func
     type: function
     matlab_path: "+vis/+frequency/movshon2005_func.m"
     matlab_last_sync_hash: "3a4aadaf"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "MOVSHON2005_FUNC - Movshen et al. 2005 frequency
-      response function". Portable numerics for spatial / temporal frequency
-      tuning; waits for the frequency calculators.
+      Same function. Returns a one-dimensional array, for MATLAB's column.
 
   - name: rsquared
     type: function
     matlab_path: "+vis/+frequency/rsquared.m"
     matlab_last_sync_hash: "43d60404"
-    status: porting_deferred
+    python_path: "vis/frequency/curves.py"
     decision_log: >
-      MATLAB help line: "RSQUARED - coefficient of determination for a
-      frequency-tuning fit". Portable numerics for spatial / temporal
-      frequency tuning; waits for the frequency calculators.
+      Same results.
 
   - name: spatial_frequency_analysis
     type: function
     matlab_path: "+vis/+frequency/spatial_frequency_analysis.m"
     matlab_last_sync_hash: "43d60404"
-    status: porting_deferred
+    python_path: "vis/frequency/analysis.py"
     decision_log: >
-      MATLAB help line: "SFANALYSIS_COMPUTE  Analyze reponses to spatial
-      frequencies". Portable numerics for spatial / temporal frequency tuning;
-      waits for the frequency calculators.
+      Same fields, in dicts of arrays. scipy's CubicSpline replaces interp1
+      with 'spline'; both are not-a-knot and agree to 1e-14.
+      vlt.fit.gausslogfit and vlt.math.gausslog are not in
+      vhlab-toolbox-python, so what is needed of them is in fits.py
+      (_gausslogfit); replace it when they are. MATLAB's branch for a dog_fit
+      without a result cannot be reached and is left out. KEPT FROM MATLAB:
+      L50 and H50 of fit_gausslog are always NaN and its Pref is the fitted
+      response at the first frequency, because MATLAB takes row 1 and row 2 of
+      a column vector for the frequencies and responses.
 
   - name: temporal_frequency_analysis
     type: function
     matlab_path: "+vis/+frequency/temporal_frequency_analysis.m"
     matlab_last_sync_hash: "43d60404"
-    status: porting_deferred
+    python_path: "vis/frequency/analysis.py"
     decision_log: >
-      MATLAB help line: "TFANALYSIS_COMPUTE  Analyze reponses to temporal
-      frequencies". Portable numerics for spatial / temporal frequency tuning;
-      waits for the frequency calculators.
+      See spatial_frequency_analysis, which it calls. The only difference, as
+      in MATLAB, is a 0 before the 4 parameters of fit_dog.

@@ -7,11 +7,7 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Nothing here is ported; the entry says why.
 
 functions:
 
@@ -19,8 +15,9 @@ functions:
     type: function
     matlab_path: "+ndi/+test/+calc/+mock/+oridir_tuning/generate_mock_docs.m"
     matlab_last_sync_hash: "cf60f749"
-    status: porting_deferred
+    status: matlab_only
     decision_log: >
-      MATLAB help line: "GENERATE_MOCK_DOCS - test generate mock documents for
-      ndi.calc.vis.oridir_tuning". A test of mock-document generation; ports
-      with the oridir_tuning calculator.
+      It stops in MATLAB: it asks for mock documents of the scope
+      'standard', and ndi.calc.tuning_fit accepts only highSNR and lowSNR.
+      Nothing calls it. It would compare the results of mock cells with what
+      is expected of them, which tests/test_calc_oridir.py does in Python.

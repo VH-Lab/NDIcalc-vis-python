@@ -14,6 +14,55 @@ from vlt.neuro.vision.speed.tuningfunc import tuningfunc
 __all__ = ["extract_tuning_curve", "halfpeakcontour", "plottuning"]
 
 
+def _by_stimulus(tuning_doc: Any) -> Any:
+    """The tuning curve document with one row of trials per stimulus.
+
+    MATLAB writes the individual responses with one row per repetition, and
+    NDI-python with one row per stimulus. NDI-python's
+    ``tuningdoc_fixcellarrays_static`` does not turn MATLAB's around. If there
+    are as many repetitions as stimuli, the layout whose means are the
+    ``response_mean`` of the document is used.
+    """
+    from ndi.document import ndi_document
+
+    properties = dict(tuning_doc.document_properties)
+    curve = properties["stimulus_tuningcurve"] = dict(properties["stimulus_tuningcurve"])
+    fields = [
+        f"{kind}individual_responses_{part}"
+        for kind in ("", "control_")
+        for part in ("real", "imaginary")
+    ]
+    means = np.abs(np.atleast_1d(np.asarray(curve["response_mean"], dtype=float)))
+    n = means.size
+
+    def rows(value: Any) -> list[list[float]]:
+        value = value if isinstance(value, (list, tuple, np.ndarray)) else [value]
+        if any(isinstance(v, (list, tuple, np.ndarray)) for v in value):
+            return [list(np.atleast_1d(v)) for v in value]
+        # one repetition of every stimulus, or every repetition of one stimulus
+        return [[v] for v in value] if len(value) == n else [list(value)]
+
+    trials = {name: rows(curve[name]) for name in fields}
+    real = trials["individual_responses_real"]
+    if all(len(row) == n for row in real):
+        turn = len(real) != n
+        if not turn and n > 1:
+            response = np.array(real, float) + 1j * np.array(
+                trials["individual_responses_imaginary"], float
+            )
+
+            def misfit(axis: int) -> float:
+                count = np.sum(~np.isnan(response), axis=axis)
+                found = np.abs(np.nansum(response, axis=axis) / np.maximum(count, 1))
+                return float(np.nansum(np.abs(found - means)))
+
+            turn = misfit(0) < misfit(1)
+        if turn:
+            trials = {k: [list(c) for c in zip(*v, strict=True)] for k, v in trials.items()}
+    curve.update(trials)
+    return ndi_document(properties)
+
+
 def _control_subtracted(curve: dict[str, Any]) -> list[np.ndarray]:
     """The individual responses of each stimulus minus those of its control.
 
@@ -73,7 +122,7 @@ def extract_tuning_curve(session: Any, tuning_doc: Any) -> dict[str, Any]:
     from vlt.data.cellarray2mat import cellarray2mat
     from vlt.stats.stderr import stderr
 
-    tuning_doc = ndi_app_stimulus_tuning__response.tuningdoc_fixcellarrays_static(tuning_doc)
+    tuning_doc = _by_stimulus(tuning_doc)
     curve = tuning_doc.document_properties["stimulus_tuningcurve"]
     found = session.database_search(
         ndi_query("base.id") == tuning_doc.dependency_value("stimulus_response_scalar_id")

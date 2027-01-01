@@ -7,11 +7,9 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Ported 2027-01-01. The tests, in tests/test_paper_figures.py, use small
+    sessions. The paper's dataset was not downloaded, so its figures have
+    not been compared with MATLAB's.
 
 functions:
 
@@ -19,91 +17,76 @@ functions:
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/exampleCells.m"
     matlab_last_sync_hash: "f92a80b9"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/dataset.py"
     decision_log: >
-      MATLAB help line: "EXAMPLECELLS - The example cells shown from each
-      session of the paper's dataset". Makes the figures of the calculators
-      paper from its example dataset; needs the calculators and viewers first.
+      Same cells, as a list of (name, reference).
 
   - name: findElements
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/findElements.m"
     matlab_last_sync_hash: "f92a80b9"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/dataset.py"
     decision_log: >
-      MATLAB help line: "FINDELEMENTS - Look up the element documents of
-      example cells". Makes the figures of the calculators paper from its
-      example dataset; needs the calculators and viewers first.
+      Same session, ids and query.
 
   - name: lastHartley
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/lastHartley.m"
     matlab_last_sync_hash: "c9275fec"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/dataset.py"
     decision_log: >
-      MATLAB help line: "LASTHARTLEY - Keep only each cell's last Hartley
-      document". Makes the figures of the calculators paper from its example
-      dataset; needs the calculators and viewers first.
+      Same choice of documents.
 
   - name: openDataset
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/openDataset.m"
     matlab_last_sync_hash: "1322bda7"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/dataset.py"
     decision_log: >
-      MATLAB help line: "OPENDATASET - Open the calculators paper example
-      dataset, downloading it if needed". Makes the figures of the calculators
-      paper from its example dataset; needs the calculators and viewers first.
+      Same dataset and download. The default folder is NDI in the Documents
+      folder of the user, because Python has no userpath.
 
   - name: plotGrid
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/plotGrid.m"
     matlab_last_sync_hash: "0d2da9cd"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/results.py"
     decision_log: >
-      MATLAB help line: "PLOTGRID - Plot calculator documents in windows of
-      ROWS x COLS axes". Makes the figures of the calculators paper from its
-      example dataset; needs the calculators and viewers first.
+      Same layout. name is the label of the figures.
 
   - name: plotResults
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/plotResults.m"
     matlab_last_sync_hash: "c9275fec"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/results.py"
     decision_log: >
-      MATLAB help line: "PLOTRESULTS - Plot the calculator results shown in
-      the paper from the example dataset". Makes the figures of the
-      calculators paper from its example dataset; needs the calculators and
-      viewers first.
+      Same figures, drawn by the calculators' plot methods.
 
   - name: recomputeResults
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/recomputeResults.m"
     matlab_last_sync_hash: "b73548be"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/results.py"
     decision_log: >
-      MATLAB help line: "RECOMPUTERESULTS - Recompute the paper's example
-      results and plot them". Makes the figures of the calculators paper from
-      its example dataset; needs the calculators and viewers first.
+      Same documents, which are not saved, and figures. ADDED: the option
+      pixels_per_cm, which ndi.calc.vis.hartley needs in Python.
 
   - name: triangleNode
     type: class
     matlab_path: "+ndi/+calc/+paperFigures/triangleNode.m"
     matlab_last_sync_hash: "4a0b68be"
     inherits: "handle"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/diagram.py"
     decision_log: >
-      MATLAB help line: "TRIANGLENODE - A graphical object for creating
-      triangle/rectangle nodes in a figure.". Makes the figures of the
-      calculators paper from its example dataset; needs the calculators and
-      viewers first.
+      Same shapes, ports and titles; setting a property draws the node
+      again. DIFFERENCES: the option ax, no text printed when it draws, and
+      the default font is matplotlib's sans-serif instead of Helvetica.
+      plot_hvh_line returns the line and counts inputs from 1.
 
   - name: trianglePipeline
     type: function
     matlab_path: "+ndi/+calc/+paperFigures/trianglePipeline.m"
     matlab_last_sync_hash: "e515abf9"
-    status: porting_deferred
+    python_path: "ndi/calc/paperFigures/diagram.py"
     decision_log: >
-      MATLAB help line: "TRIANGLEPIPELINE - Create a figure demonstrating a
-      processing pipeline". Makes the figures of the calculators paper from
-      its example dataset; needs the calculators and viewers first.
+      Same diagram. Returns the figure and its nodes.

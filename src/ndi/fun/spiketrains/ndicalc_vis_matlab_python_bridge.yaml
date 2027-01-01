@@ -7,11 +7,7 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Nothing of this package is ported yet. Every MATLAB function is recorded
-    here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Ported 2027-01-01. Tests are in tests/test_fun.py.
 
 functions:
 
@@ -19,7 +15,12 @@ functions:
     type: function
     matlab_path: "+ndi/+fun/+spiketrains/mean_spike_waveforms.m"
     matlab_last_sync_hash: "3c482d15"
-    status: porting_deferred
+    python_path: "ndi/fun/spiketrains/waveforms.py"
     decision_log: >
-      MATLAB help line: "MEAN_SPIKE_WAVEFORMS - find mean spike waveforms in a
-      voltage recording". Portable; no Python caller yet.
+      Same intervals, filter, means, standard deviations and parameters.
+      MATLAB's function stops with an error in today's NDI-matlab, because
+      it calls ndi.globals, which does not exist, for a line in a log; that
+      line is left out, so there are no MATLAB results to compare with. An
+      epoch that does not exist, has no dev_local_time clock or has no
+      sample rate is a clear error. Kept: an epoch shorter than
+      averaging_window is one interval that starts before it.
