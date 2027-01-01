@@ -147,7 +147,9 @@ def test_one_presentation_and_the_time_that_is_read(tmp_path):
     n = hartleystim(P_SMALL).numframes(pixels_per_cm=20)
     frame_times = 5 + np.arange(n) / 10
     end = frame_times[-1]
-    S, cell, stim = make_session(tmp_path, P_SMALL, frame_times, [1, 6, end - 5.5, end - 1])
+    S, cell, stim = make_session(
+        tmp_path, P_SMALL, frame_times, [1, 4.95, 5.05, 6, end - 5.5, end - 1, end + 0.05], shift=2
+    )
     calc = hartley(S, pixels_per_cm=20)
     parameters = {
         "input_parameters": calc.default_search_for_input_parameters()["input_parameters"],
@@ -158,8 +160,10 @@ def test_one_presentation_and_the_time_that_is_read(tmp_path):
     }
     (doc,) = calc.calculate(parameters)
     S.database_add(doc)
-    # as in MATLAB, from 0 to offset-onset
-    np.testing.assert_allclose(calc.read_stimulus_and_spikes(doc)[2], [1, 6, end - 5.5])
+    # from the first frame to the last, which start at 5 s and END
+    np.testing.assert_allclose(
+        calc.read_stimulus_and_spikes(doc)[2], [5.05, 6, end - 5.5, end - 1], atol=1e-9
+    )
     parameters["depends_on"][1]["value"] = cell.id
     assert calc.calculate(parameters) == []
 

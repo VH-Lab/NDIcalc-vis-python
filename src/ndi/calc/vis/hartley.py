@@ -215,22 +215,18 @@ class hartley(ndi_calculator):  # noqa: N801
     def _spiketimes(
         self, element: Any, stimulus_element: Any, stim_doc: ndi_document, presentation_time: list
     ) -> np.ndarray:
-        """The spike times on the clock of the stimulus."""
+        """The times of the spikes from stimulus onset to offset, on the clock of the stimulus."""
         convert = self._session.syncgraph.time_convert
         device_clock = ndi_time_clocktype("dev_local_time")
         stimulus_clock = ndi_time_clocktype(presentation_time[0]["clocktype"])
         epochid = stim_doc.document_properties["epochid"]["epochid"]
         stim_timeref = ndi_time_timereference(stimulus_element, stimulus_clock, epochid, 0)
 
-        # MATLAB reads from onset to offset of a time reference that itself
-        # is at the onset, and time_convert subtracts that. So the spikes are
-        # those from 0 to offset-onset on the stimulus clock, not from onset
-        # to offset. Kept, so that both give the same result.
-        duration = presentation_time[-1]["offset"] - presentation_time[0]["onset"]
-        t0, element_timeref, message = convert(stim_timeref, 0.0, element, device_clock)
+        onset, offset = presentation_time[0]["onset"], presentation_time[-1]["offset"]
+        t0, element_timeref, message = convert(stim_timeref, float(onset), element, device_clock)
         if t0 is None:
             raise _NoCommonEpoch(message)
-        t1, _, _ = convert(stim_timeref, float(duration), element, device_clock)
+        t1, _, _ = convert(stim_timeref, float(offset), element, device_clock)
         _, times, _ = element.readtimeseries(element_timeref.epoch, float(t0), float(t1))
         times = np.asarray(times, dtype=float).ravel()
         if times.size == 0:

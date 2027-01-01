@@ -54,7 +54,7 @@ functions:
   - name: hartley
     type: class
     matlab_path: "+ndi/+calc/+vis/hartley.m"
-    matlab_last_sync_hash: "6b5752fa"
+    matlab_last_sync_hash: "b3b13e77"
     inherits: "ndi.calculator"
     python_path: "ndi/calc/vis/hartley.py"
     decision_log: >
@@ -66,10 +66,7 @@ functions:
       stimulus (with a wrong pixels_per_cm MATLAB would go on without one),
       and one if no presentation could be matched in time to the element. In
       the name of the JSON file, characters that Windows does not allow are
-      replaced. KEPT FROM MATLAB: the spikes are read from 0 to offset-onset
-      on the clock of the stimulus, not from onset to offset, because the
-      time reference is at the onset and time_convert subtracts it. The
-      self-test is in tests/test_calc_hartley.py; generate_mock_docs,
+      replaced. The self-test is in tests/test_calc_hartley.py; generate_mock_docs,
       compare_mock_docs and compareStimulusAndSpikes are not methods. NOTE:
       this needs ndi.time.syncgraph.addunderlyingepochs, which NDI-python has
       since 2026-12-30.
