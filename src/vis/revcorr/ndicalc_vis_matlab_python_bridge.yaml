@@ -16,20 +16,19 @@ functions:
   - name: calc_significance
     type: function
     matlab_path: "+vis/+revcorr/calc_significance.m"
-    matlab_last_sync_hash: "1f5be1f2"
+    matlab_last_sync_hash: "ed8da19d"
     python_path: "vis/revcorr/significance.py"
     decision_log: >
-      Same outputs, calculated for the whole array at once.
+      Same outputs.
 
   - name: calculateHartleyResponse
     type: function
     matlab_path: "+vis/+revcorr/calculateHartleyResponse.m"
-    matlab_last_sync_hash: "020359ef"
+    matlab_last_sync_hash: "ed8da19d"
     python_path: "vis/revcorr/reconstruction.py"
     decision_log: >
-      Same response. MATLAB makes the picture of the stimulus at every time
-      step; here the product of the receptive field with every Hartley image
-      is calculated once and looked up. There are no parallel workers.
+      Same response. Both calculate the product of the receptive field with
+      every Hartley image once and look it up. There are no parallel workers.
       rfNumTimeSteps must agree with the size of rf.
 
   - name: gauss3fit
@@ -44,12 +43,12 @@ functions:
   - name: generate_STA
     type: function
     matlab_path: "+vis/+revcorr/generate_STA.m"
-    matlab_last_sync_hash: "be34fc34"
+    matlab_last_sync_hash: "ed8da19d"
     python_path: "vis/revcorr/reconstruction.py"
     decision_log: >
-      Same average and the same reversed order of lags. MATLAB adds up the
-      picture of every spike; here the times that each pair of kx and ky was
-      shown are counted for each lag, and each image is used once. All 36
+      Same average and the same reversed order of lags. Both count
+      how often each pair of kx and ky was shown at each lag, and use each
+      image once. All 36
       planes of the self-test of ndi.calc.vis.hartley equal MATLAB's to
       1e-10. There are no parallel workers.
 
