@@ -20,10 +20,8 @@ functions:
     decision_log: >
       The function vlt.neuro.vision.oridir.plot.polarplot_dir of
       vhlab-toolbox-python, exported here under this name. In MATLAB the
-      two are the same code, except that vhlab-toolbox-matlab's stops with
-      an error, because it calls vlt.neurovision instead of
-      vlt.neuro.vision. DIFFERENCES: it draws with matplotlib polar axes
-      instead of MMPOLAR, takes them as the option ax, and returns
+      two are the same code. DIFFERENCES: it draws with matplotlib polar
+      axes instead of MMPOLAR, takes them as the option ax, and returns
       None for a handle of something not drawn.
 
   - name: polarplot_ori
@@ -34,8 +32,6 @@ functions:
     decision_log: >
       The function vlt.neuro.vision.oridir.plot.polarplot_ori of
       vhlab-toolbox-python, exported here under this name. In MATLAB the
-      two are the same code, except that vhlab-toolbox-matlab's stops with
-      an error, because it calls vlt.neurovision instead of
-      vlt.neuro.vision. DIFFERENCES: it draws with matplotlib polar axes
-      instead of MMPOLAR, takes them as the option ax, and returns
+      two are the same code. DIFFERENCES: it draws with matplotlib polar
+      axes instead of MMPOLAR, takes them as the option ax, and returns
       None for a handle of something not drawn.
