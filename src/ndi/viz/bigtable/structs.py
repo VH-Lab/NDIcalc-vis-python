@@ -189,6 +189,10 @@ def freq_struct(
             s[f"{fit}_{k}"] = _number(info[fit][k])
         s[f"{fit}_bandwidth"] = bandwidth(s[f"{fit}_L50"], s[f"{fit}_H50"])
     parameters = _array(info["fit_dog"]["parameters"]).ravel()
+    if parameters.size == 4:  # spatial frequency fits are stored without the offset, which is 0
+        parameters = np.append(0, parameters)
+    elif parameters.size < 4:  # the fit failed
+        parameters = np.full(5, np.nan)
     for k, name in enumerate(("offset", "a1", "b1", "a2", "b2")):
         s[f"fit_dog_{name}"] = float(parameters[k])
     outside = s["fit_dog_Pref"] > s["high_x_value"] or s["fit_dog_Pref"] < s["low_x_value"]
