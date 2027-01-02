@@ -15,7 +15,7 @@ functions:
   - name: polarplot_dir
     type: function
     matlab_path: "+vis/+oridir/+plot/polarplot_dir.m"
-    matlab_last_sync_hash: "58e55702"
+    matlab_last_sync_hash: "d2adc74e"
     python_path: "vis/oridir/plot/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.plot.polarplot_dir of
@@ -27,7 +27,7 @@ functions:
   - name: polarplot_ori
     type: function
     matlab_path: "+vis/+oridir/+plot/polarplot_ori.m"
-    matlab_last_sync_hash: "58e55702"
+    matlab_last_sync_hash: "d2adc74e"
     python_path: "vis/oridir/plot/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.plot.polarplot_ori of
