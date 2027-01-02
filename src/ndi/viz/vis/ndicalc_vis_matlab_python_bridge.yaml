@@ -20,16 +20,15 @@ functions:
   - name: plot_oridir
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_oridir.m"
-    matlab_last_sync_hash: "e8a45c60"
+    matlab_last_sync_hash: "0d3fd5ee"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
-      Same panels, and the figures keep MATLAB's tags, which begin with TF_.
-      See the notes at the top of this file.
+      Same panels. See the notes at the top of this file.
 
   - name: plot_oridir2
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_oridir2.m"
-    matlab_last_sync_hash: "ce066c08"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.
@@ -37,7 +36,7 @@ functions:
   - name: plot_respmag
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_respmag.m"
-    matlab_last_sync_hash: "ce066c08"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panel. As in MATLAB the plot is of the unranked model, and the
@@ -47,7 +46,7 @@ functions:
   - name: plot_sf
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_sf.m"
-    matlab_last_sync_hash: "e8a45c60"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.
@@ -55,7 +54,7 @@ functions:
   - name: plot_sf2
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_sf2.m"
-    matlab_last_sync_hash: "ce066c08"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.
@@ -71,7 +70,7 @@ functions:
   - name: plot_tf2
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_tf2.m"
-    matlab_last_sync_hash: "f0f5dc2c"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.

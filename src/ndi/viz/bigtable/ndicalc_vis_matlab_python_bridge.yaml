@@ -76,11 +76,11 @@ functions:
   - name: tc_table
     type: function
     matlab_path: "+ndi/+viz/+bigtable/tc_table.m"
-    matlab_last_sync_hash: "3c482d15"
+    matlab_last_sync_hash: "14b65f2f"
     python_path: "ndi/viz/bigtable/tables.py"
     decision_log: >
       Same table. The code after MATLAB's return, which never runs, is left
-      out.
+      out; a comment there says so.
 
   - name: tuning_curve
     type: function
@@ -112,7 +112,7 @@ functions:
   - name: tuning_curve_dir2
     type: function
     matlab_path: "+ndi/+viz/+bigtable/tuning_curve_dir2.m"
-    matlab_last_sync_hash: "f6e547cf"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/bigtable/curves.py"
     decision_log: >
       Same table. As in MATLAB, acceptable_response_types is accepted and
@@ -130,7 +130,7 @@ functions:
   - name: tuning_curve_sf2
     type: function
     matlab_path: "+ndi/+viz/+bigtable/tuning_curve_sf2.m"
-    matlab_last_sync_hash: "f6e547cf"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/bigtable/curves.py"
     decision_log: >
       Same table. As in MATLAB, acceptable_response_types is accepted and

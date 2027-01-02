@@ -74,7 +74,7 @@ functions:
   - name: triangleNode
     type: class
     matlab_path: "+ndi/+calc/+paperFigures/triangleNode.m"
-    matlab_last_sync_hash: "4a0b68be"
+    matlab_last_sync_hash: "5204a172"
     inherits: "handle"
     python_path: "ndi/calc/paperFigures/diagram.py"
     decision_log: >

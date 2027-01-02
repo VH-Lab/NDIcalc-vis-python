@@ -744,7 +744,7 @@ def test_plot_tf():
                 "F1_DIR_vector_direction_circular_variance",
                 "F1_DIR_empirical_max_response_value",
             ],
-            ["TF_1"],
+            ["DIR_1"],
         ),
         (
             vis.plot_tf2,

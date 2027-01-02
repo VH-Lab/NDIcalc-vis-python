@@ -26,7 +26,7 @@ functions:
   - name: plot_resp_sftf
     type: function
     matlab_path: "+ndi/+viz/plot_resp_sftf.m"
-    matlab_last_sync_hash: "6781de79"
+    matlab_last_sync_hash: "b40387ed"
     python_path: "ndi/viz/sftf.py"
     decision_log: >
       Same plot, in the axes ax. Returns a dict of what was drawn. MATLAB's
@@ -36,9 +36,8 @@ functions:
   - name: selectRowsByModulationIndex
     type: function
     matlab_path: "+ndi/+viz/selectRowsByModulationIndex.m"
-    matlab_last_sync_hash: "60231482"
+    matlab_last_sync_hash: "62f23e90"
     python_path: "ndi/viz/modulation.py"
     decision_log: >
       Same rows, warnings and errors, as a tuple of the three outputs.
-      allowMultipleModulationIndexFilters is True by default, as in MATLAB's
-      code; its help says false.
+      allowMultipleModulationIndexFilters is True by default, as in MATLAB.

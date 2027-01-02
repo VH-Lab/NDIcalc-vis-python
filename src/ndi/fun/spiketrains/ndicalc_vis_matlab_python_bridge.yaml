@@ -14,7 +14,7 @@ functions:
   - name: mean_spike_waveforms
     type: function
     matlab_path: "+ndi/+fun/+spiketrains/mean_spike_waveforms.m"
-    matlab_last_sync_hash: "3c482d15"
+    matlab_last_sync_hash: "c57f38e1"
     python_path: "ndi/fun/spiketrains/waveforms.py"
     decision_log: >
       Same intervals, filter, means, standard deviations and parameters.
