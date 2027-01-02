@@ -97,12 +97,13 @@ functions:
   - name: compute_halfwidth
     type: function
     matlab_path: "+vis/+oridir/+index/compute_halfwidth.m"
-    matlab_last_sync_hash: "ebd43f32"
+    matlab_last_sync_hash: "32055d36"
     python_path: "vis/oridir/index/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.index.compute_halfwidth of
       vhlab-toolbox-python, exported here under this name. In MATLAB the
-      two are the same code.
+      two are the same code, except that vhlab-toolbox-matlab's prints x if
+      it has 500 points or more; neither Python function prints.
 
   - name: compute_orientationindex
     type: function

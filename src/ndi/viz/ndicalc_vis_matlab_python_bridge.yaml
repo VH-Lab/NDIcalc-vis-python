@@ -16,7 +16,7 @@ functions:
   - name: modulationIndex
     type: function
     matlab_path: "+ndi/+viz/modulationIndex.m"
-    matlab_last_sync_hash: "c89ba0e0"
+    matlab_last_sync_hash: "c2a2fa26"
     python_path: "ndi/viz/modulation.py"
     decision_log: >
       Same column and values. DIFFERENCES: the table is copied, not changed,

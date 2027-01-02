@@ -15,7 +15,7 @@ functions:
   - name: values_within_tolerance
     type: function
     matlab_path: "+ndi/+test/values_within_tolerance.m"
-    matlab_last_sync_hash: "df407d16"
+    matlab_last_sync_hash: "96c52d1d"
     python_path: "ndi/test/values_within_tolerance.py"
     decision_log: >
       Same results and messages. A tolerance of 0 fails identical arrays, as

@@ -38,10 +38,10 @@ def values_within_tolerance(v1: Any, v2: Any, tolerance: float, fieldname: str) 
     if v1.size != v2.size or (v1.size != 1 and v1.shape != v2.shape):
         return False, f"Arrays of {fieldname} are not the same size."
     v1, v2 = v1.ravel(), v2.ravel()
-    for special in (np.isnan, np.isinf):
+    for name, special in (("NaN", np.isnan), ("Inf", np.isinf)):
         here = special(v1) | special(v2)
         if not np.array_equal(v1[here], v2[here], equal_nan=True):
-            return False, f"Arrays of {fieldname} do not have shared NaN indices"
+            return False, f"Arrays of {fieldname} do not have shared {name} indices"
     finite = np.isfinite(v1)
     if finite.any() and not np.max(np.abs(v1[finite] - v2[finite])) < tolerance:
         return (
