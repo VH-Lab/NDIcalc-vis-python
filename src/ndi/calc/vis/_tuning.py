@@ -11,6 +11,7 @@ from ndi.document import ndi_document
 from ndi.query import ndi_query
 
 from vis.speed.curves import _by_stimulus, _control_subtracted
+from vis.tuningcurve_significance import tuningcurve_significance
 
 from .speed import _plain
 
@@ -122,7 +123,6 @@ class tuning_calculator(ndi_calc_tuning__fit):  # noqa: N801
             ``tuning_curve`` (``mean``, ``stddev``, ``stderr``, ``individual``;
             the caller adds the rest) and ``significance``.
         """
-        from vhlib.response_stats.neural_response_significance import neural_response_significance
         from vlt.data.cellarray2mat import cellarray2mat
 
         found = self._session.database_search(
@@ -133,11 +133,7 @@ class tuning_calculator(ndi_calc_tuning__fit):  # noqa: N801
         scalar = found[0].document_properties["stimulus_response_scalar"]
         resp = response_structure(tuning_doc)
 
-        # MATLAB's anova1 leaves out missing trials
-        groups = {"ind": [v[~np.isnan(v)] for v in resp["ind"]]}
-        blank = np.asarray(resp["blankind"], dtype=float).ravel()
-        groups["blankind"] = blank[~np.isnan(blank)]
-        across_stims, across_stims_blank = neural_response_significance(groups)
+        across_stims, across_stims_blank = tuningcurve_significance(tuning_doc)
         return {
             "properties": {
                 "response_units": tuning_doc.document_properties["stimulus_tuningcurve"].get(

@@ -110,7 +110,8 @@ def extract_tuning_curve(session: Any, tuning_doc: Any) -> dict[str, Any]:
           ``across_stimuli_anova_p`` (without)
 
         As in MATLAB, ``resp['ind']`` and ``individual`` are the responses
-        minus the control responses, and ``blankind`` is not subtracted.
+        minus the control responses. The ``significance`` values are of the
+        responses with no subtraction; see ``vis.tuningcurve_significance``.
 
     Raises:
         ValueError: If the 'stimulus_response_scalar' document that the tuning
@@ -118,9 +119,10 @@ def extract_tuning_curve(session: Any, tuning_doc: Any) -> dict[str, Any]:
     """
     from ndi.app.stimulus.tuning_response import ndi_app_stimulus_tuning__response
     from ndi.query import ndi_query
-    from vhlib.response_stats.neural_response_significance import neural_response_significance
     from vlt.data.cellarray2mat import cellarray2mat
     from vlt.stats.stderr import stderr
+
+    from vis.tuningcurve_significance import tuningcurve_significance
 
     tuning_doc = _by_stimulus(tuning_doc)
     curve = tuning_doc.document_properties["stimulus_tuningcurve"]
@@ -145,7 +147,7 @@ def extract_tuning_curve(session: Any, tuning_doc: Any) -> dict[str, Any]:
             resp["blankresp"][2] = 0.0
         resp["spont"] = resp["blankresp"]
 
-    across_stims, across_stims_blank = neural_response_significance(resp)
+    across_stims, across_stims_blank = tuningcurve_significance(tuning_doc)
 
     frequencies = np.asarray(curve["independent_variable_value"], dtype=float)
     spatial_frequency, temporal_frequency = frequencies[:, 0], frequencies[:, 1]
