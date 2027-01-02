@@ -177,6 +177,11 @@ def test_plot_resp_sftf():
     np.testing.assert_allclose(h["lines"][3].get_ydata(), [1.1, 1.1, 1.1, 1.35])
     np.testing.assert_allclose(h["zero_lines"][1].get_ydata(), 1.1)
     assert h["zero_lines"][0].get_linestyle() == "--"
+    curves[1][1].document_properties["stimulus_tuningcurve"]["independent_variable_value"] = [
+        *(0, 45, 90, 135)
+    ]
+    with pytest.raises(ValueError, match="All angles are not equal"):
+        plot_resp_sftf(None, curves)
 
 
 # a session with cells that have mean and F1 responses
@@ -771,7 +776,7 @@ def test_plot_tf():
     [
         (
             vis.plot_sf,
-            "best_sf_visual_response_anova_p",
+            "F1_sf_visual_response_anova_p",
             [
                 "F1_sf_empirical_low_pass_index",
                 "F1_sf_ultimate_Pref",
@@ -783,7 +788,7 @@ def test_plot_tf():
         ),
         (
             vis.plot_oridir,
-            "best_DIR_visual_response_anova_p",
+            "F1_DIR_visual_response_anova_p",
             [
                 "F1_DIR_vector_circular_variance",
                 "F1_DIR_vector_direction_circular_variance",

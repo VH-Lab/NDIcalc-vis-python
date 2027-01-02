@@ -300,11 +300,9 @@ class contrast_sensitivity(ndi_calculator):  # noqa: N801
             'contrast_tuning' documents; or None if there is no tuning curve.
         """
         search = self._session.database_search
-        label = "stimulus_tuningcurve.independent_variable_label"
         tuning_curves = search(
-            ndi_query.from_search(label, "contains_string", "Contrast", "")
+            contrast_tuning.label_query()
             & ndi_query("").depends_on("stimulus_response_scalar_id", scalar.id)
-            & ndi_query("").isa("stimulus_tuningcurve")
         )
         if not tuning_curves:
             return None
