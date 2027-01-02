@@ -42,15 +42,13 @@ functions:
   - name: contrastfit2relativemaximumgain
     type: function
     matlab_path: "+vis/+contrast/+indexes/contrastfit2relativemaximumgain.m"
-    matlab_last_sync_hash: "6781de79"
+    matlab_last_sync_hash: "a3dc9a8a"
     python_path: "vis/contrast/indexes/__init__.py"
     decision_log: >
-      The function
+      The gain is from
       vlt.neuro.vision.contrast.indexes.contrastfit2relativemaximumgain of
-      vhlab-toolbox-python, exported here under this name. In MATLAB the two
-      are the same code apart from package names and comments. The second
-      output is an index counted from 0, and in MATLAB one counted from 1,
-      although the help there calls it a contrast.
+      vhlab-toolbox-python. The second output of that function is an index
+      counted from 0; here it is the contrast, as in MATLAB.
 
   - name: contrastfit2saturationindex
     type: function

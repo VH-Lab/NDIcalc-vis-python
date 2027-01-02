@@ -120,7 +120,7 @@ def plot_tf(
         reference_group: The condition that is the control.
         group_name: The column with the random factor, e.g. ``'subject_name'``.
         prefix: The results to use: ``'best'``, ``'mean'`` or ``'F1'``. The
-            cells are always selected by the 'best' results, as in MATLAB.
+            cells are selected by these results too.
         colors: The colors of the conditions, an (N, 3) array. Default:
             MATLAB's colors for lines.
         group_line_color: The color of the lines at the mean of each group.
@@ -146,7 +146,7 @@ def plot_tf(
         prefix,
         colors,
         group_line_color,
-        "best_tf_visual_response_anova_p",
+        f"{prefix}_tf_visual_response_anova_p",
         measures,
         "TF",
     )
@@ -184,7 +184,7 @@ def plot_sf(
         prefix,
         colors,
         group_line_color,
-        "best_sf_visual_response_anova_p",
+        f"{prefix}_sf_visual_response_anova_p",
         measures,
         "SF",
     )
@@ -221,7 +221,7 @@ def plot_oridir(
         prefix,
         colors,
         group_line_color,
-        "best_DIR_visual_response_anova_p",
+        f"{prefix}_DIR_visual_response_anova_p",
         measures,
         "DIR",
     )

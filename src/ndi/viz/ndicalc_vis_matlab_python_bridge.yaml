@@ -26,12 +26,10 @@ functions:
   - name: plot_resp_sftf
     type: function
     matlab_path: "+ndi/+viz/plot_resp_sftf.m"
-    matlab_last_sync_hash: "b40387ed"
+    matlab_last_sync_hash: "c2960974"
     python_path: "ndi/viz/sftf.py"
     decision_log: >
-      Same plot, in the axes ax. Returns a dict of what was drawn. MATLAB's
-      check that all curves have the same angles compares a variable with
-      itself and never fails; it is left out.
+      Same plot, in the axes ax. Returns a dict of what was drawn.
 
   - name: selectRowsByModulationIndex
     type: function

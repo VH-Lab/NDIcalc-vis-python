@@ -42,7 +42,11 @@ def test_indexes_of_a_curve():
     for contrasts in (C, C * 100):
         gain, where = indexes.contrastfit2relativemaximumgain(contrasts, r)
         assert gain == pytest.approx(slope)
-        assert where == 0  # counted from 0; MATLAB counts from 1
+        assert where == 0
+        step = np.arange(101) > 30  # between 30 and 31 percent
+        gain, where = indexes.contrastfit2relativemaximumgain(contrasts, step)
+        assert gain == pytest.approx(100)
+        assert where == contrasts[30]
     assert indexes.contrastfit2saturationindex(C, r) == 0
     supersaturated = 10 * contrast.naka_rushton_func(C, 0.45, 1.5, 2)
     peak = supersaturated.max()

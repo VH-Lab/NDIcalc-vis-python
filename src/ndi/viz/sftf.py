@@ -21,7 +21,8 @@ def plot_resp_sftf(
     MATLAB equivalent: ndi.viz.plot_resp_sftf
 
     Every curve is divided by the largest response of the whole grid, which is
-    given in the title. A dashed line shows the zero of each curve.
+    given in the title. A dashed line shows the zero of each curve. It is an
+    error if the curves do not all have the same angles.
 
     Args:
         sf_tf_list: Not used, as in MATLAB.
@@ -47,6 +48,8 @@ def plot_resp_sftf(
         for column in bayes_curves
     ]
     angles = curves[0][0][0]
+    if not all(np.array_equal(a, angles) for column in curves for a, _ in column):
+        raise ValueError("All angles are not equal.")
     width = np.mean(np.diff(angles)) + angles[-1] - angles[0]
     height = 1.1
     M = max(np.nanmax(v) for column in curves for _, v in column)  # noqa: N806

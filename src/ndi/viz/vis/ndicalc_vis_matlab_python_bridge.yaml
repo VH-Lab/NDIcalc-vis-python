@@ -12,15 +12,14 @@ project_metadata:
     vlt.stats.lme_category, which vhlab-toolbox-python does not have; it
     belongs there. Every function returns MATLAB's stats as a dict, with the
     figures added, and labels a figure where MATLAB sets its tag. There are
-    no data tips. MATLAB's choice of cells is kept, which always uses the
-    best_... column whatever the prefix. Tests are in tests/test_viz.py.
+    no data tips. Tests are in tests/test_viz.py.
 
 functions:
 
   - name: plot_oridir
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_oridir.m"
-    matlab_last_sync_hash: "0d3fd5ee"
+    matlab_last_sync_hash: "f8d77435"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.
@@ -46,7 +45,7 @@ functions:
   - name: plot_sf
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_sf.m"
-    matlab_last_sync_hash: "b40387ed"
+    matlab_last_sync_hash: "f8d77435"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.
@@ -62,7 +61,7 @@ functions:
   - name: plot_tf
     type: function
     matlab_path: "+ndi/+viz/+vis/plot_tf.m"
-    matlab_last_sync_hash: "82716396"
+    matlab_last_sync_hash: "f8d77435"
     python_path: "ndi/viz/vis/conditions.py"
     decision_log: >
       Same panels. See the notes at the top of this file.

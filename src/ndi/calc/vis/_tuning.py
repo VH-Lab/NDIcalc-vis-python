@@ -68,16 +68,20 @@ class tuning_calculator(ndi_calc_tuning__fit):  # noqa: N801
         parameters["query"] = self.default_parameters_query(parameters)
         return parameters
 
-    def default_parameters_query(self, parameters_specification: dict) -> list[dict]:
-        """The query that finds inputs: tuning curves with one of ``input_labels``."""
+    @classmethod
+    def label_query(cls) -> ndi_query:
+        """The query for tuning curves with one of ``input_labels``."""
         field = "stimulus_tuningcurve.independent_variable_label"
         first, *others = (
-            ndi_query.from_search(field, "contains_string", label, "")
-            for label in self.input_labels
+            ndi_query.from_search(field, "contains_string", label, "") for label in cls.input_labels
         )
         for other in others:
             first = first | other
-        query = ndi_query("").isa("stimulus_tuningcurve") & first
+        return ndi_query("").isa("stimulus_tuningcurve") & first
+
+    def default_parameters_query(self, parameters_specification: dict) -> list[dict]:
+        """The query that finds inputs: see :meth:`label_query`."""
+        query = self.label_query()
         return [{"name": "stimulus_tuningcurve_id", "query": query}]
 
     def is_valid_dependency_input(self, name: str, value: str) -> bool:

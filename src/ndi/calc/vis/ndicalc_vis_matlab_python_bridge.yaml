@@ -20,16 +20,14 @@ functions:
   - name: contrast_sensitivity
     type: class
     matlab_path: "+ndi/+calc/+vis/contrast_sensitivity.m"
-    matlab_last_sync_hash: "d4d703c7"
+    matlab_last_sync_hash: "437dff98"
     inherits: "ndi.calculator"
     python_path: "ndi/calc/vis/contrast.py"
     decision_log: >
       Same documents, and plot takes matplotlib axes. generate_mock_docs makes
       the same mock cell; it does not write or read the expected documents,
       which are in NDIcalc-vis-matlab and are compared in
-      tests/test_calc_contrast.py. KEPT FROM MATLAB: only tuning curves with
-      the label 'Contrast', with a capital, are used, while contrast_tuning
-      takes 'contrast' too; and response_type is 'mean' if there is only one
+      tests/test_calc_contrast.py. KEPT FROM MATLAB: response_type is 'mean' if there is only one
       response document, even if that is an F1 response.
 
   - name: contrast_tuning

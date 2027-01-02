@@ -315,8 +315,9 @@ def test_contrast_sensitivity_needs_contrast_tuning(tmp_path):
     assert calc.calculate(parameters) == []
 
 
-def test_contrast_sensitivity_of_two_presentations(tmp_path):
-    """Each document uses the responses to its own stimulus presentation."""
+@pytest.mark.parametrize("label", ["contrast", "CONTRAST"])
+def test_contrast_sensitivity_of_two_presentations(tmp_path, label):
+    """Each document uses the responses to its own presentation, for any LABEL of contrast."""
     S = ndi_session_dir("mock", tmp_path)
     calc = contrast_sensitivity(S)
     docs, *_ = calc.generate_mock_docs("highSNR", 1, RandomSeed=1)
@@ -328,6 +329,8 @@ def test_contrast_sensitivity_of_two_presentations(tmp_path):
         for key in p:
             if key.startswith(("response_mean", "individual_responses_real")):
                 p[key] = (scale * np.array(p[key])).tolist()
+        if name == "stimulus_tuningcurve":
+            p["independent_variable_label"] = [label]
         doc = S.newdocument(name, **{name: p})
         for d in original.document_properties["depends_on"]:
             doc.set_dependency_value(d["name"], dependencies.get(d["name"], d["value"]))

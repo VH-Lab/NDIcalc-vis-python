@@ -43,7 +43,7 @@ functions:
   - name: generate_STA
     type: function
     matlab_path: "+vis/+revcorr/generate_STA.m"
-    matlab_last_sync_hash: "ed8da19d"
+    matlab_last_sync_hash: "f082dc44"
     python_path: "vis/revcorr/reconstruction.py"
     decision_log: >
       Same average and the same reversed order of lags. Both count
