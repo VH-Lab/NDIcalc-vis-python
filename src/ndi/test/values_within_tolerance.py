@@ -18,8 +18,7 @@ def values_within_tolerance(v1: Any, v2: Any, tolerance: float, fieldname: str) 
     MATLAB equivalent: ndi.test.values_within_tolerance
 
     NaN and infinite values have to be the same in both arrays. All other
-    values have to differ by less than the tolerance, so with a tolerance of 0
-    even equal arrays do not match, as in MATLAB.
+    values may not differ by more than the tolerance.
 
     Args:
         v1: The first array, or a number.
@@ -43,7 +42,7 @@ def values_within_tolerance(v1: Any, v2: Any, tolerance: float, fieldname: str) 
         if not np.array_equal(v1[here], v2[here], equal_nan=True):
             return False, f"Arrays of {fieldname} do not have shared {name} indices"
     finite = np.isfinite(v1)
-    if finite.any() and not np.max(np.abs(v1[finite] - v2[finite])) < tolerance:
+    if finite.any() and not np.max(np.abs(v1[finite] - v2[finite])) <= tolerance:
         return (
             False,
             f"Differences in arrays of {fieldname} exceed the tolerance provided {tolerance:.5g}",

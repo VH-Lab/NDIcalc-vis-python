@@ -15,10 +15,8 @@ functions:
   - name: values_within_tolerance
     type: function
     matlab_path: "+ndi/+test/values_within_tolerance.m"
-    matlab_last_sync_hash: "96c52d1d"
+    matlab_last_sync_hash: "07715db0"
     python_path: "ndi/test/values_within_tolerance.py"
     decision_log: >
-      Same results and messages. A tolerance of 0 fails identical arrays, as
-      in MATLAB, because a difference must be less than the tolerance. An
-      array of one value has the same size as a number, whatever its
-      dimensions. Tests are in tests/test_fun.py.
+      Same results and messages. An array of one value has the same size as a
+      number, whatever its dimensions. Tests are in tests/test_fun.py.

@@ -206,7 +206,7 @@ def plot_oridir(
 
     As :func:`plot_tf`, for a table from ``ndi.viz.bigtable.tuning_curve_dir``:
     1 - circular variance, 1 - direction circular variance, and the largest
-    response. The label of the figure is ``TF_1``, as in MATLAB.
+    response. The label of the figure is ``DIR_1``.
     """
     measures = (
         ("_DIR_vector_circular_variance", "1 - CircVar", _one_minus, 0, 1, 1),
@@ -223,7 +223,7 @@ def plot_oridir(
         group_line_color,
         "best_DIR_visual_response_anova_p",
         measures,
-        "TF",
+        "DIR",
     )
 
 

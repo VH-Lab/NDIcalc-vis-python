@@ -239,7 +239,7 @@ EXCEED = "Differences in arrays of {} exceed the tolerance provided {}"
         (
             "sf",
             "highSNR",
-            {"fit_dog.Pref": 3, "fitless.Pref": 1.5, "fit_gausslog.Pref": 99},
+            {"fit_dog.Pref": 3.5, "fitless.Pref": 1.5, "fit_gausslog.Pref": 99},
             # as in MATLAB, gausslog is not compared; dog is, twice
             [EXCEED.format("fit_dog Pref", 2), EXCEED.format("fit_gausslog Pref", 2)],
         ),
@@ -247,7 +247,7 @@ EXCEED = "Differences in arrays of {} exceed the tolerance provided {}"
         (
             "sf",
             "highSNR",
-            {"fit_dog.parameters": [2, 2, 3, 4, 99]},
+            {"fit_dog.parameters": [2.5, 2, 3, 4, 99]},
             [EXCEED.format("fit_gausslog parameter 1", 1)],
         ),
         (
