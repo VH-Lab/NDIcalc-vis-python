@@ -268,9 +268,7 @@ class contrast_sensitivity(ndi_calculator):  # noqa: N801
                     )
                     continue
                 index = modulated_index if is_modulated else mean_index
-            # as MATLAB: the index counts the responses to this presentation but
-            # is applied to all responses, which differ if there are more presentations
-            scalar = scalars[index]
+            scalar = here[index]
             curves = self._contrast_curves(element_id, presentation_id, scalar)
             if curves is None:
                 continue

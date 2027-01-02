@@ -41,9 +41,8 @@ def spatial_frequency_analysis(resp: dict[str, Any]) -> dict[str, dict[str, Any]
 
         Each fit has ``parameters`` (except the spline), ``values`` and ``fit``
         (100 frequencies from at most 0.01 to 120, and the function there),
-        ``L50``, ``Pref``, ``H50``, ``R2`` and ``bandwidth`` (octaves). As in
-        MATLAB, the L50 and H50 of fit_gausslog are always NaN, and its Pref is
-        the fitted response at the first frequency, not a frequency.
+        ``L50``, ``Pref``, ``H50``, ``R2`` and ``bandwidth`` (octaves). L50,
+        Pref and H50 are found on the 100 frequencies.
     """
     frequencies, mean, stddev = (np.asarray(row, dtype=float) for row in resp["curve"][:3])
     highest = np.max(mean)
@@ -99,11 +98,9 @@ def spatial_frequency_analysis(resp: dict[str, Any]) -> dict[str, dict[str, Any]
         [0, 0, np.min(frequencies), 0.01],
         [0, 2 * max(0, highest), np.max(frequencies), 1],
     )
-    at_data = _gausslog(frequencies, G)
-    fit_gausslog = described(G, lambda f: _gausslog(f, G), rsquared(mean, at_data))
-    # MATLAB takes the first two elements of the fitted curve for the
-    # frequencies and the responses
-    fit_gausslog.update(L50=np.nan, Pref=float(at_data[0]), H50=np.nan, bandwidth=np.inf)
+    fit_gausslog = described(
+        G, lambda f: _gausslog(f, G), rsquared(mean, _gausslog(frequencies, G))
+    )
 
     return {
         "fitless": fitless,

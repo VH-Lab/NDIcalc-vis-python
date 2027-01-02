@@ -133,9 +133,25 @@ def test_analysis():
     assert sf["fit_movshon_c"]["R2"] == pytest.approx(1)
     assert sf["fit_movshon_c"]["Pref"] == pytest.approx(F[np.argmax(mean)], rel=0.1)
     assert sf["fit_spline"]["R2"] == pytest.approx(1)
-    # as MATLAB: these three are not what their names say
-    assert np.isnan(sf["fit_gausslog"]["L50"]) and np.isnan(sf["fit_gausslog"]["H50"])
-    assert sf["fit_gausslog"]["Pref"] == pytest.approx(0, abs=0.01)
+
+
+@pytest.mark.parametrize(
+    "analysis", [frequency.spatial_frequency_analysis, frequency.temporal_frequency_analysis]
+)
+def test_gausslog_analysis(analysis):
+    """A log-Gaussian with a known peak and a known width, in decades."""
+    peak, width = 1.5, 0.3
+    f = 0.1 * 2 ** np.arange(0, 7.5, 0.5)
+    r = 10 * np.exp(-(np.log10(f / peak) ** 2) / (2 * width**2))
+    spread = np.full(f.size, 0.1)
+    fit = analysis({"curve": np.array([f, r, spread, spread])})["fit_gausslog"]
+    np.testing.assert_allclose(fit["parameters"], [0, 10, peak, width], rtol=1e-3)
+    half = 10 ** (width * np.sqrt(2 * np.log(2)))
+    # the 100 frequencies at which the fit is examined are 10% apart
+    assert fit["Pref"] == pytest.approx(peak, rel=0.1)
+    assert fit["L50"] == pytest.approx(peak / half, rel=0.1)
+    assert fit["H50"] == pytest.approx(peak * half, rel=0.1)
+    assert fit["bandwidth"] == pytest.approx(np.log2(fit["H50"] / fit["L50"]))
 
 
 def test_analysis_of_a_cell_with_no_positive_response():

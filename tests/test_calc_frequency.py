@@ -119,11 +119,9 @@ def test_frequency_tuning_against_matlab(calculator, index, tmp_path):
                 assert 1 - fit["R2"] <= (1 - e["R2"]) * (1 + 1e-6)
             assert fit["R2"] == pytest.approx(e["R2"], abs=1e-4)
             for point in ("L50", "H50", "Pref", "bandwidth"):
-                # the Pref of fit_gausslog is a response, and the others frequencies
-                atol = 1e-3 * highest if (key, point) == ("fit_gausslog", "Pref") else 1e-9
                 value = np.array(e[point], dtype=float)
                 np.testing.assert_allclose(
-                    fit[point], value, rtol=1e-6, atol=atol, err_msg=f"{key} {point}"
+                    fit[point], value, rtol=1e-6, atol=1e-9, err_msg=f"{key} {point}"
                 )
 
 
