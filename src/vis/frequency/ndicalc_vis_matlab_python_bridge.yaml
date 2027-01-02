@@ -108,7 +108,7 @@ functions:
   - name: spatial_frequency_analysis
     type: function
     matlab_path: "+vis/+frequency/spatial_frequency_analysis.m"
-    matlab_last_sync_hash: "43d60404"
+    matlab_last_sync_hash: "f41b85d0"
     python_path: "vis/frequency/analysis.py"
     decision_log: >
       Same fields, in dicts of arrays. scipy's CubicSpline replaces interp1
@@ -116,15 +116,12 @@ functions:
       vlt.fit.gausslogfit and vlt.math.gausslog are not in
       vhlab-toolbox-python, so what is needed of them is in fits.py
       (_gausslogfit); replace it when they are. MATLAB's branch for a dog_fit
-      without a result cannot be reached and is left out. KEPT FROM MATLAB:
-      L50 and H50 of fit_gausslog are always NaN and its Pref is the fitted
-      response at the first frequency, because MATLAB takes row 1 and row 2 of
-      a column vector for the frequencies and responses.
+      without a result cannot be reached and is left out.
 
   - name: temporal_frequency_analysis
     type: function
     matlab_path: "+vis/+frequency/temporal_frequency_analysis.m"
-    matlab_last_sync_hash: "43d60404"
+    matlab_last_sync_hash: "f41b85d0"
     python_path: "vis/frequency/analysis.py"
     decision_log: >
       See spatial_frequency_analysis, which it calls. The only difference, as

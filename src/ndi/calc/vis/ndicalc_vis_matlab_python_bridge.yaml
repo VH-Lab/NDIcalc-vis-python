@@ -20,7 +20,7 @@ functions:
   - name: contrast_sensitivity
     type: class
     matlab_path: "+ndi/+calc/+vis/contrast_sensitivity.m"
-    matlab_last_sync_hash: "b8c25727"
+    matlab_last_sync_hash: "d4d703c7"
     inherits: "ndi.calculator"
     python_path: "ndi/calc/vis/contrast.py"
     decision_log: >
@@ -30,11 +30,7 @@ functions:
       tests/test_calc_contrast.py. KEPT FROM MATLAB: only tuning curves with
       the label 'Contrast', with a capital, are used, while contrast_tuning
       takes 'contrast' too; and response_type is 'mean' if there is only one
-      response document, even if that is an F1 response. ALSO KEPT, and
-      probably an error there: if the element has responses to more than one
-      presentation, the response document is looked up in the list of all of
-      them with an index into the list of one presentation, so it can be that
-      of another presentation.
+      response document, even if that is an F1 response.
 
   - name: contrast_tuning
     type: class

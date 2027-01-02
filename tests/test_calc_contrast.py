@@ -313,3 +313,51 @@ def test_contrast_sensitivity_needs_contrast_tuning(tmp_path):
     # a document that is not an element with responses gives nothing
     parameters["depends_on"][0]["value"] = docs[0][0].id
     assert calc.calculate(parameters) == []
+
+
+def test_contrast_sensitivity_of_two_presentations(tmp_path):
+    """Each document uses the responses to its own stimulus presentation."""
+    S = ndi_session_dir("mock", tmp_path)
+    calc = contrast_sensitivity(S)
+    docs, *_ = calc.generate_mock_docs("highSNR", 1, RandomSeed=1)
+
+    def copy_of(original, scale=1, **dependencies):
+        """A copy with other dependencies, and its responses times SCALE."""
+        name = original.document_properties["document_class"]["class_name"]
+        p = dict(original.document_properties[name])
+        for key in p:
+            if key.startswith(("response_mean", "individual_responses_real")):
+                p[key] = (scale * np.array(p[key])).tolist()
+        doc = S.newdocument(name, **{name: p})
+        for d in original.document_properties["depends_on"]:
+            doc.set_dependency_value(d["name"], dependencies.get(d["name"], d["value"]))
+        return doc
+
+    def of_type(name):
+        return [d for d in docs[0] if d.document_properties["document_class"]["class_name"] == name]
+
+    (presentation,) = of_type("stimulus_presentation")
+    (scalar,) = of_type("stimulus_response_scalar")
+    second = copy_of(presentation)
+    times = tmp_path / "presentation_time.bin"
+    times.write_bytes(b"not read")
+    second.add_file("presentation_time.bin", str(times))
+    S.database_add(second)
+    second_scalar = copy_of(scalar, stimulus_presentation_id=second.id)
+    S.database_add(second_scalar)
+    for curve in of_type("stimulus_tuningcurve"):
+        S.database_add(copy_of(curve, 3, stimulus_response_scalar_id=second_scalar.id))
+    contrast_tuning(S).run(DocExistsAction.REPLACE)
+
+    parameters = calc.default_search_for_input_parameters()
+    parameters["query"][0]["query"] = ndi_query("element.type") == "spikes"
+    made = {
+        d.dependency_value("stimulus_presentation_id"): d
+        for d in calc.run(DocExistsAction.REPLACE, parameters)
+    }
+    assert made.keys() == {presentation.id, second.id}
+    for shown, response, scale in ((presentation, scalar, 1), (second, second_scalar, 3)):
+        doc = made[shown.id]
+        assert doc.dependency_value("stimulus_response_scalar_id") == response.id
+        maxima = doc.document_properties["contrastsensitivity_calc"]["parameters_RBN"][0]
+        np.testing.assert_allclose(maxima, scale * np.array([10, 5, 1]), rtol=0.15)
