@@ -513,6 +513,29 @@ def test_only_the_temporal_frequency_tables_use_the_response_types(tmp_path):
     assert not [c for c in T.columns if c.startswith("mean_")]
 
 
+@pytest.mark.parametrize("kind", ["spatial_frequency", "temporal_frequency"])
+@pytest.mark.parametrize(
+    ("stored", "expected"),
+    [
+        ([1, 2, 3, 4], [0, 1, 2, 3, 4]),
+        ([6, 1, 2, 3, 4], [6, 1, 2, 3, 4]),
+        ([0], [np.nan] * 5),  # the fit failed
+        ([], [np.nan] * 5),
+    ],
+)
+def test_the_parameters_of_the_difference_of_gaussians(kind, stored, expected):
+    doc = ndi_document(f"{kind}_tuning_calc")
+    values = frequency(kind, [1, 8, 4])
+    values["fit_dog"]["parameters"] = stored
+    doc.document_properties[f"{kind}_tuning"] = values
+    f1f0 = {"f0": 1, "f1": 2, "f1f0_ratio": 2, "f1f0_2f1overf1f0": 4 / 3}
+    s = bigtable.freq_struct(
+        doc, doc, "mean", f1f0, property_name=f"{kind}_tuning", x_axis_name=kind
+    )
+    found = [s[f"fit_dog_{k}"] for k in ("offset", "a1", "b1", "a2", "b2")]
+    np.testing.assert_array_equal(found, expected)
+
+
 def test_contrast_struct():
     doc = ndi_document("contrasttuning_calc")
     info = doc.document_properties["contrast_tuning"]

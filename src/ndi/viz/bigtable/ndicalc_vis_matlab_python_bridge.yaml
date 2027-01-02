@@ -50,7 +50,7 @@ functions:
   - name: freq_struct
     type: function
     matlab_path: "+ndi/+viz/+bigtable/freq_struct.m"
-    matlab_last_sync_hash: "3c482d15"
+    matlab_last_sync_hash: "2416a6b8"
     python_path: "ndi/viz/bigtable/structs.py"
     decision_log: >
       Same fields. property_name and x_axis_name are required; MATLAB
