@@ -15,6 +15,7 @@ from vlt.neuro.vision.oridir.index.compute_directionindex import compute_directi
 from vlt.neuro.vision.oridir.index.compute_directionsignificancedotproduct import (
     compute_directionsignificancedotproduct,
 )
+from vlt.neuro.vision.oridir.index.compute_orientationindex import compute_orientationindex
 from vlt.neuro.vision.oridir.index.compute_tuningwidth import compute_tuningwidth
 from vlt.stats.hotellingt2test import hotellingt2test
 
@@ -117,7 +118,7 @@ def oridir_vectorindexes(respstruct: dict[str, Any]) -> dict[str, float]:
         - ``ot_pref``: preferred orientation, in [0, 180)
         - ``ot_circularvariance``: circular variance in orientation space
           (Ringach et al. 2002)
-        - ``ot_index``: always NaN, as in MATLAB
+        - ``ot_index``: see :func:`compute_orientationindex`
         - ``tuning_width``: see :func:`compute_tuningwidth`
         - ``dir_HotellingT2_p``: Hotelling's T^2 test of the direction vectors
         - ``dir_pref``: preferred direction, in [0, 360)
@@ -177,6 +178,7 @@ def oridir_vectorindexes(respstruct: dict[str, Any]) -> dict[str, float]:
             )
 
     vi["ot_circularvariance"] = float(compute_circularvariance(tuneangles, tuneresps))
+    vi["ot_index"] = float(compute_orientationindex(tuneangles, tuneresps))
     vi["tuning_width"] = float(compute_tuningwidth(tuneangles, tuneresps))
     if hasdirection:
         vi["dir_circularvariance"] = float(compute_dircircularvariance(tuneangles, tuneresps))

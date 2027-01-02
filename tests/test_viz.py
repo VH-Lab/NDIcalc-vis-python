@@ -503,13 +503,32 @@ def test_tuning_curve_frequency(tmp_path, kind):
     assert s["f1_empirical"] == 2
 
 
-def test_only_the_temporal_frequency_tables_use_the_response_types(tmp_path):
-    cells = Cells(tmp_path, "Temporal_Frequency")
-    cell = cells.element("ctx_1", 1)
-    values = frequency("temporal_frequency", [1, 8, 4])
-    cells.results(cell, "temporal_frequency_tuning_calc", "temporal_frequency_tuning", values)
-    T = bigtable.tuning_curve_tf(cells.S, "ctx", 1, "old", acceptable_response_types=["F1"])
-    assert T["best_tf_response_type"].tolist() == ["F1"]
+@pytest.mark.parametrize("version", ["", "2"])
+@pytest.mark.parametrize("short", ["dir", "sf", "tf"])
+def test_acceptable_response_types(tmp_path, short, version):
+    label, doc_type, part, values = {
+        "dir": ("angle", "oridirtuning_calc", "orientation_direction_tuning", ORIDIR),
+        "sf": (
+            "Spatial Frequency (best DIR)",
+            "spatial_frequency_tuning_calc",
+            "spatial_frequency_tuning",
+            frequency("spatial_frequency", [1, 8, 4]),
+        ),
+        "tf": (
+            "Temporal_Frequency",
+            "temporal_frequency_tuning_calc",
+            "temporal_frequency_tuning",
+            frequency("temporal_frequency", [1, 8, 4]),
+        ),
+    }[short]
+    cells = Cells(tmp_path, label)
+    cells.results(cells.element("ctx_1", 1), doc_type, part, values)
+    function = getattr(bigtable, f"tuning_curve_{short}{version}")
+    T = function(cells.S, "ctx", 1, "old", acceptable_response_types=["F1"])
+    name = "resp_SRC.response_type" if version else "response_type"
+    prefix = "DIR" if short == "dir" else short
+    assert T[f"best_{prefix}_{name}"].tolist() == ["F1"]
+    assert T[f"F1_{prefix}_{name}"].tolist() == ["F1"]
     assert not [c for c in T.columns if c.startswith("mean_")]
 
 
@@ -570,10 +589,13 @@ def test_stimulus_purpose(tmp_path):
     assert epochs(["Visual", PURPOSE]) == ["t1", "t1"]
     assert epochs("nothing") == epochs("") == []
 
-    T = viz_fun.stimuluspurpose2tuning(
+    both = viz_fun.stimuluspurpose2tuning(
         cells.S, "Visual", ["is_visual"], "angle", "oridirtuning_calc", ["mean", "F1"]
     )
-    # as in MATLAB, F1 is not found because it is not the first
+    assert sorted(both["stim_resp_type"]) == ["F1", "F1", "mean", "mean"]
+    T = viz_fun.stimuluspurpose2tuning(
+        cells.S, "Visual", ["is_visual"], "angle", "oridirtuning_calc", "mean"
+    )
     assert T["stim_resp_type"].tolist() == ["mean", "mean"]
     assert T["is_visual"].tolist() == [1, 1]
     found = dict(zip(T["stim_epoch"], T["fit_doc_id"], strict=True))

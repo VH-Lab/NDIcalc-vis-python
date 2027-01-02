@@ -15,27 +15,27 @@ functions:
   - name: polarplot_dir
     type: function
     matlab_path: "+vis/+oridir/+plot/polarplot_dir.m"
-    matlab_last_sync_hash: "ebd43f32"
+    matlab_last_sync_hash: "58e55702"
     python_path: "vis/oridir/plot/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.plot.polarplot_dir of
       vhlab-toolbox-python, exported here under this name. In MATLAB the
-      two are the same code. DIFFERENCES: it draws with matplotlib polar
-      axes instead of MMPOLAR, takes them as the option ax, and returns
-      None for a handle of something not drawn. The MATLAB function
-      stops with an error, because it calls vlt.neurovision instead of
-      vlt.neuro.vision; the Python function does what was meant.
+      two are the same code, except that vhlab-toolbox-matlab's stops with
+      an error, because it calls vlt.neurovision instead of
+      vlt.neuro.vision. DIFFERENCES: it draws with matplotlib polar axes
+      instead of MMPOLAR, takes them as the option ax, and returns
+      None for a handle of something not drawn.
 
   - name: polarplot_ori
     type: function
     matlab_path: "+vis/+oridir/+plot/polarplot_ori.m"
-    matlab_last_sync_hash: "ebd43f32"
+    matlab_last_sync_hash: "58e55702"
     python_path: "vis/oridir/plot/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.plot.polarplot_ori of
       vhlab-toolbox-python, exported here under this name. In MATLAB the
-      two are the same code. DIFFERENCES: it draws with matplotlib polar
-      axes instead of MMPOLAR, takes them as the option ax, and returns
-      None for a handle of something not drawn. The MATLAB function
-      stops with an error, because it calls vlt.neurovision instead of
-      vlt.neuro.vision; the Python function does what was meant.
+      two are the same code, except that vhlab-toolbox-matlab's stops with
+      an error, because it calls vlt.neurovision instead of
+      vlt.neuro.vision. DIFFERENCES: it draws with matplotlib polar axes
+      instead of MMPOLAR, takes them as the option ax, and returns
+      None for a handle of something not drawn.

@@ -35,7 +35,7 @@ functions:
   - name: dsi2dirparams
     type: function
     matlab_path: "+vis/+oridir/dsi2dirparams.m"
-    matlab_last_sync_hash: "ebd43f32"
+    matlab_last_sync_hash: "58e55702"
     python_path: "vis/oridir/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.dsi2dirparams of
@@ -46,7 +46,7 @@ functions:
   - name: osi2oriparams
     type: function
     matlab_path: "+vis/+oridir/osi2oriparams.m"
-    matlab_last_sync_hash: "ebd43f32"
+    matlab_last_sync_hash: "58e55702"
     python_path: "vis/oridir/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.osi2oriparams of
@@ -56,7 +56,7 @@ functions:
   - name: osi2oriparams2
     type: function
     matlab_path: "+vis/+oridir/osi2oriparams2.m"
-    matlab_last_sync_hash: "ebd43f32"
+    matlab_last_sync_hash: "58e55702"
     python_path: "vis/oridir/__init__.py"
     decision_log: >
       The function vlt.neuro.vision.oridir.osi2oriparams2 of

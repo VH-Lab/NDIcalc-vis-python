@@ -327,7 +327,7 @@ def tuning_curve_dir(
         tuning_curve_search_string: Text in the label of the independent
             variable of the tuning curves.
         element_type: The type of the elements.
-        acceptable_response_types: Not used, as in MATLAB: always mean and F1.
+        acceptable_response_types: The response types to use.
     """
     table = tuning_curve(
         S,
@@ -336,6 +336,7 @@ def tuning_curve_dir(
         dir_struct,
         tuning_curve_search_string=tuning_curve_search_string,
         element_type=element_type,
+        acceptable_response_types=acceptable_response_types,
         **DIRECTION,
     )
     return _with_condition(table, condition_name)
@@ -363,6 +364,7 @@ def tuning_curve_dir2(
         tc_table,
         tuning_curve_search_string=tuning_curve_search_string,
         element_type=element_type,
+        acceptable_response_types=acceptable_response_types,
         **DIRECTION,
     )
     return _with_condition(table, condition_name)
@@ -390,6 +392,7 @@ def tuning_curve_sf(
         freq_struct,
         tuning_curve_search_string=tuning_curve_search_string,
         element_type=element_type,
+        acceptable_response_types=acceptable_response_types,
         **SPATIAL_FREQUENCY,
     )
     return _with_condition(table, condition_name)
@@ -417,6 +420,7 @@ def tuning_curve_sf2(
         tc_table,
         tuning_curve_search_string=tuning_curve_search_string,
         element_type=element_type,
+        acceptable_response_types=acceptable_response_types,
         **SPATIAL_FREQUENCY,
     )
     return _with_condition(table, condition_name)
@@ -435,8 +439,7 @@ def tuning_curve_tf(
 
     MATLAB equivalent: ndi.viz.bigtable.tuning_curve_tf
 
-    The arguments are those of :func:`tuning_curve_dir`, except that
-    ``acceptable_response_types`` is used.
+    The arguments are those of :func:`tuning_curve_dir`.
     """
     table = tuning_curve(
         S,
@@ -464,7 +467,7 @@ def tuning_curve_tf2(
 
     MATLAB equivalent: ndi.viz.bigtable.tuning_curve_tf2
 
-    The arguments are those of :func:`tuning_curve_tf`.
+    The arguments are those of :func:`tuning_curve_dir`.
     """
     table = tuning_curve2(
         S,

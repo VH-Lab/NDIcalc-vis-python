@@ -119,8 +119,8 @@ def stimuluspurpose2tuning(
             tuning curves.
         tuning_class: The type of the documents with the fits, e.g.
             ``'oridirtuning_calc'``.
-        acceptable_response_types: The response type, e.g. ``'mean'``. As in
-            MATLAB, only the first of several is found.
+        acceptable_response_types: The response type, e.g. ``'mean'``, or
+            several. Each response needs a tuning curve and a fit.
 
     Returns:
         One row per 'stimulus_response_scalar' document, with the columns
@@ -138,13 +138,10 @@ def stimuluspurpose2tuning(
     def depending_on(name: str, docs: list[Any]) -> ndi_query:
         return _any(ndi_query("").depends_on(name, d.id) for d in docs)
 
-    first, *others = _list(acceptable_response_types)
-    of_type = ndi_query("stimulus_response_scalar.response_type", "exact_string", first, "")
-    for other in others:
-        # MATLAB has the name of the field wrong here ("response_types")
-        of_type = of_type | ndi_query(
-            "stimulus_response_scalar.response_types", "exact_string", other, ""
-        )
+    of_type = _any(
+        ndi_query("stimulus_response_scalar.response_type", "exact_string", response_type, "")
+        for response_type in _list(acceptable_response_types)
+    )
     responses = S.database_search(stimuluspurpose2stimulusresponsequery(S, purpose) & of_type)
     label = "stimulus_tuningcurve.independent_variable_label"
     curves = S.database_search(

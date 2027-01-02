@@ -14,12 +14,10 @@ functions:
   - name: stimuluspurpose2stimulusresponse
     type: function
     matlab_path: "+ndi/+viz/+fun/stimuluspurpose2stimulusresponse.m"
-    matlab_last_sync_hash: "c94aa2f5"
+    matlab_last_sync_hash: "fb1c2dfb"
     python_path: "ndi/viz/fun/purpose.py"
     decision_log: >
-      DIFFERENCE: MATLAB's function calls itself without end. This one
-      searches with stimuluspurpose2stimulusresponsequery, as its help
-      describes.
+      Same documents.
 
   - name: stimuluspurpose2stimulusresponsequery
     type: function
@@ -32,9 +30,7 @@ functions:
   - name: stimuluspurpose2tuning
     type: function
     matlab_path: "+ndi/+viz/+fun/stimuluspurpose2tuning.m"
-    matlab_last_sync_hash: "8d91ce17"
+    matlab_last_sync_hash: "739fa841"
     python_path: "ndi/viz/fun/purpose.py"
     decision_log: >
-      Same query, with MATLAB's misspelled field
-      stimulus_response_scalar.response_types, so only the first of
-      acceptable_response_types is found.
+      Same table.
