@@ -293,15 +293,13 @@ functions:
   - name: oridir_vectorindexes
     type: function
     matlab_path: "+vis/+oridir/+index/oridir_vectorindexes.m"
-    matlab_last_sync_hash: "836cd5f1"
+    matlab_last_sync_hash: "95018b0f"
     python_path: "vis/oridir/index/vectorindexes.py"
     decision_log: >
       Same fields, in a dict. This is the +vis version: it normalizes
       the angles and has half_low, half_high and fwhh;
       vlt.neuro.vision.oridir.index.oridir_vectorindexes has neither.
-      ot_index is always NaN, as in MATLAB, which assigns the value to a
-      variable vi_ot_index instead of the field. dir_index is there only
-      if the curve samples direction. DELIBERATE DIFFERENCE: if the
+      dir_index is there only if the curve samples direction. DELIBERATE DIFFERENCE: if the
       trials of every stimulus are identical, the Hotelling p values are
       NaN; MATLAB, which inverts a zero covariance, gives 0 or NaN
       depending on the signs of the mean vector.

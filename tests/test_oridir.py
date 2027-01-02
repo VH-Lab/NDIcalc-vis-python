@@ -102,7 +102,14 @@ def test_vector_preferences_of_directions(preferred):
     assert _around(vi["dir_pref"] - preferred, 360) == pytest.approx(0, abs=1)
     assert vi["dir_HotellingT2_p"] < 1e-3 and vi["dir_dotproduct_sig_p"] < 1e-3
     assert vi["fwhh"] == pytest.approx(66, abs=5)
-    assert np.isnan(vi["ot_index"])
+
+
+def test_orientation_index_of_the_responses():
+    # the responses are 11 at the preferred angle and 1 far from it
+    vi = index.oridir_vectorindexes(_tuned_cell(DIRECTIONS, 45, 360))
+    assert vi["ot_index"] == pytest.approx((11 + 1 - 2) / (11 + 1), abs=0.03)
+    vi = index.oridir_vectorindexes(_tuned_cell(DIRECTIONS[:8], 45, 180))
+    assert vi["ot_index"] == pytest.approx((11 + 11 - 2) / (11 + 11), abs=0.03)
 
 
 @pytest.mark.parametrize("preferred", [0, 10, 45, 90, 135, 170])
