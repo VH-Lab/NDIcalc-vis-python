@@ -51,7 +51,7 @@ def test_label_plotted_line():
         ([1, 2, 3], [1, 2], 9, "Arrays of x are not the same size."),
         ([1, 2, 3], [[1, 2, 3]], 9, "Arrays of x are not the same size."),
         ([1, np.nan], [1, 2], 9, "Arrays of x do not have shared NaN indices"),
-        ([1, np.inf], [1, -np.inf], 9, "Arrays of x do not have shared NaN indices"),
+        ([1, np.inf], [1, -np.inf], 9, "Arrays of x do not have shared Inf indices"),
         ([1, 2], [1, 4], 1.5, "Differences in arrays of x exceed the tolerance provided 1.5"),
         ([1, 2], [1, 2], 0, "Differences in arrays of x exceed the tolerance provided 0"),
         (1, 2, 1, "Differences in arrays of x exceed the tolerance provided 1"),

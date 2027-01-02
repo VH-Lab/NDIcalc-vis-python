@@ -42,7 +42,7 @@ functions:
   - name: element_subject
     type: function
     matlab_path: "+ndi/+viz/+bigtable/element_subject.m"
-    matlab_last_sync_hash: "8d91ce17"
+    matlab_last_sync_hash: "e407499e"
     python_path: "ndi/viz/bigtable/tables.py"
     decision_log: >
       Same columns.
