@@ -1,7 +1,7 @@
 """vis.oridir.index and vis.oridir.fit.
 
 The first half ports MATLAB's tests/+vis/+oridir/+index/test_angle_normalization.m
-(except its test of oridir_vectorindexes, which is not ported here). MATLAB has
+(its test of oridir_vectorindexes is in test_oridir.py). MATLAB has
 no test of doublegaussian; the second half checks it on curves whose parameters
 are known.
 """

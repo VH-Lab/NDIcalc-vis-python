@@ -21,6 +21,11 @@ They run on an NDI session and add their results to its database.
 
 | Calculator | What it does |
 |---|---|
+| `ndi.calc.vis.oridir_tuning(S)` | orientation and direction tuning: vector index values and a double Gaussian fit |
+| `ndi.calc.vis.contrast_tuning(S)` | fits Naka-Rushton functions to responses to contrast |
+| `ndi.calc.vis.contrast_sensitivity(S)` | contrast sensitivity at each spatial frequency, from the contrast tuning there |
+| `ndi.calc.vis.spatial_frequency_tuning(S)` | fits spatial frequency tuning, and its preferred value and half-height points |
+| `ndi.calc.vis.temporal_frequency_tuning(S)` | the same for temporal frequency |
 | `ndi.calc.vis.speed_tuning(S)` | fits the speed tuning model of Priebe et al. (2006) to responses to spatial and temporal frequency |
 | `ndi.calc.vis.speed_tuning_bootstrap(S)` | bootstraps that fit, and classifies cells as separable or speed tuned |
 | `ndi.calc.vis.hartley(S, pixels_per_cm=...)` | receptive fields by reverse correlation with Hartley stimuli |
@@ -38,9 +43,21 @@ calc.plot(docs[0])
 stimulus. It warns if it finds Hartley stimuli but cannot match any of them in
 time to the cell.
 
-The other calculators of NDIcalc-vis-matlab are not ported yet. The functions
-under these calculators are in `vis.speed`, `vis.speed.bootstrap` and
-`vis.revcorr`.
+The functions under these calculators are in `vis.oridir`, `vis.contrast`,
+`vis.frequency`, `vis.speed` and `vis.revcorr`. Most of them come from
+vhlab-toolbox-python (`vlt`).
+
+### Viewers and helpers
+
+| Package | What it has |
+|---|---|
+| `ndi.viz` | tables and plots of tuning curves and fits across the cells of a session |
+| `ndi.calc.paperFigures` | the tables and diagrams of a published dataset |
+| `ndi.calc.vis.test` | compares two documents of a calculator, for its self-tests |
+| `ndi.fun.spiketrains`, `ndi.fun.labelPlottedLine`, `ndi.test` | small helpers |
+
+These are added to the packages of NDI-python, as MATLAB merges `+ndi` folders.
+That needs an NDI-python of January 2027 or later.
 
 ### `vis.oridir.cellmap`
 

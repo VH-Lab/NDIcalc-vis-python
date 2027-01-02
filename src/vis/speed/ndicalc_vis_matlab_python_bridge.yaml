@@ -16,7 +16,7 @@ functions:
   - name: extract_tuning_curve
     type: function
     matlab_path: "+vis/+speed/extract_tuning_curve.m"
-    matlab_last_sync_hash: "b479b9c7"
+    matlab_last_sync_hash: "f70efd71"
     python_path: "vis/speed/curves.py"
     decision_log: >
       Same fields, in dicts. DELIBERATE DIFFERENCE in how, not in what:

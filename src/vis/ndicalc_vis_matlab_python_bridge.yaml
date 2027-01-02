@@ -7,10 +7,9 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    randomstream has a counterpart in numpy; the other function is recorded
-    so that a change to it in MATLAB is noticed. vis itself is a namespace
-    package and must not get an __init__.py, so no function can be exported
-    from it.
+    randomstream has a counterpart in numpy. vis itself is a namespace package
+    and must not get an __init__.py, so a function of it is exported from a
+    module of its own name.
 
 functions:
 
@@ -24,11 +23,25 @@ functions:
       RandStream('twister','Seed',seed). MATLAB turns seed 0 into 5489, and
       vis.speed does so too (_randomstream in src/vis/speed/fits.py).
 
+  - name: tuningcurve_significance
+    type: function
+    matlab_path: "+vis/tuningcurve_significance.m"
+    matlab_last_sync_hash: "f70efd71"
+    status: ported_differently
+    decision_log: >
+      Ported, with the same results, as the module
+      vis/tuningcurve_significance.py (see vector2nasaltemporal for why there
+      is no python_path). The ANOVAs of all tuning calculators are done here,
+      on responses with no control subtracted.
+
   - name: vector2nasaltemporal
     type: function
     matlab_path: "+vis/vector2nasaltemporal.m"
     matlab_last_sync_hash: "fe5d3b71"
-    status: porting_deferred
+    status: ported_differently
     decision_log: >
-      MATLAB help line: "VECTOR2NASALTEMPORAL - convert a vector from eye view
-      to up/down/nasal/temporal view". Portable; no Python caller yet.
+      Ported, with the same results, as the module
+      vis/vector2nasaltemporal.py: from vis.vector2nasaltemporal import
+      vector2nasaltemporal. There is no python_path here because vis is a
+      namespace package and cannot export it. Arrays of any shape are
+      accepted.

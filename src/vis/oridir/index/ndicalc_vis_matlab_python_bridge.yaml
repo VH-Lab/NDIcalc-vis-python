@@ -7,11 +7,8 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    Ported 2026-12-30: angular_span, normalize_respstruct, oridir_fitindexes.
-    The rest is not ported yet. Every MATLAB function is recorded here (2026-12-15) so that the bridge is complete and so that a change to
-    any of them in MATLAB is noticed. The MATLAB files were listed and their
-    help lines read; except where an entry says otherwise they were not
-    studied line by line, which is the job of whoever ports them.
+    Ported 2026-12-30 and 2027-01-01. The functions that come from
+    vhlab-toolbox-python were each compared with the MATLAB source.
 
 functions:
 
@@ -26,312 +23,234 @@ functions:
     type: function
     matlab_path: "+vis/+oridir/+index/compute_circularvariance.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line:
-      "vlt.neuro.vision.oridir.index.compute_circularvariance". The MATLAB
-      source is the same as
-      vlt.neuro.vision.oridir.index.compute_circularvariance of vhlab-toolbox-
-      matlab (36b9022) apart from package names. vhlab-toolbox-python already
-      has that function, as
-      vlt.neuro.vision.oridir.index.compute_circularvariance
-      (vlt/neuro/vision/oridir/index/compute_circularvariance.py at 8a08965);
-      call it there. Its agreement with the MATLAB original was not re-checked
-      here. When this package is ported, re-export it from vlt instead of
-      writing it a second time.
+      The function
+      vlt.neuro.vision.oridir.index.compute_circularvariance of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: compute_dircircularvariance
     type: function
     matlab_path: "+vis/+oridir/+index/compute_dircircularvariance.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line:
-      "vlt.neuro.vision.oridir.index.compute_dircircularvariance". The MATLAB
-      source is the same as
-      vlt.neuro.vision.oridir.index.compute_dircircularvariance of vhlab-
-      toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-python
-      already has that function, as
-      vlt.neuro.vision.oridir.index.compute_dircircularvariance
-      (vlt/neuro/vision/oridir/index/compute_dircircularvariance.py at
-      8a08965); call it there. Its agreement with the MATLAB original was not
-      re-checked here. When this package is ported, re-export it from vlt
-      instead of writing it a second time.
+      The function
+      vlt.neuro.vision.oridir.index.compute_dircircularvariance of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: compute_directionindex
     type: function
     matlab_path: "+vis/+oridir/+index/compute_directionindex.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line:
-      "vlt.neuro.vision.oridir.index.compute_directionindex". The MATLAB
-      source is the same as
-      vlt.neuro.vision.oridir.index.compute_directionindex of vhlab-toolbox-
-      matlab (36b9022) apart from package names. vhlab-toolbox-python already
-      has that function, as
-      vlt.neuro.vision.oridir.index.compute_directionindex
-      (vlt/neuro/vision/oridir/index/compute_directionindex.py at 8a08965);
-      call it there. Its agreement with the MATLAB original was not re-checked
-      here. When this package is ported, re-export it from vlt instead of
-      writing it a second time.
+      The function vlt.neuro.vision.oridir.index.compute_directionindex
+      of vhlab-toolbox-python, exported here under this name. In MATLAB
+      the two are the same code. DIFFERENCE for a peak at an angle
+      outside [0, 360) or a NaN response: MATLAB wraps the angle before
+      it looks up the response, and skips NaN. Every caller in this
+      package gives wrapped angles and no NaN.
 
   - name: compute_directionsignificancedotproduct
     type: function
     matlab_path: "+vis/+oridir/+index/compute_directionsignificancedotproduct.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_DIRECTIONSIGNIFICANCEDOTPRODUCT Direction
-      tuning significance using dot product with empirical orientation
-      preference". The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.compute_directionsignificancedotproduct of
-      vhlab-toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-
-      python already has that function, as
-      vlt.neuro.vision.oridir.index.compute_directionsignificancedotproduct (v
-      lt/neuro/vision/oridir/index/compute_directionsignificancedotproduct.py
-      at 8a08965); call it there. Its agreement with the MATLAB original was
-      not re-checked here. When this package is ported, re-export it from vlt
-      instead of writing it a second time.
+      The function vlt.neuro.vision.oridir.index.compute_directionsignif
+      icancedotproduct of vhlab-toolbox-python, exported here under this
+      name. In MATLAB the two are the same code.
 
   - name: compute_dirvecconstrainedori
     type: function
     matlab_path: "+vis/+oridir/+index/compute_dirvecconstrainedori.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_DIRVECCONSTRAINEDORI - Computes direction
-      vector constrained by orientation (DVCO)". The MATLAB source is the same
-      as vlt.neuro.vision.oridir.index.compute_dirvecconstrainedori of vhlab-
-      toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-python
-      does not have it yet. Port it there (it belongs to vlt) and re-export it
-      here, so there is one Python copy.
+      The function
+      vlt.neuro.vision.oridir.index.compute_dirvecconstrainedori of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. Raises ValueError where MATLAB stops in the
+      debugger.
 
   - name: compute_dirvecdotorivec
     type: function
     matlab_path: "+vis/+oridir/+index/compute_dirvecdotorivec.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_DIRVECDOTORIVEC - Direction index based on
-      dot product with computed orientation vector". The MATLAB source is the
-      same as vlt.neuro.vision.oridir.index.compute_dirvecdotorivec of vhlab-
-      toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-python
-      does not have it yet. Port it there (it belongs to vlt) and re-export it
-      here, so there is one Python copy.
+      The function vlt.neuro.vision.oridir.index.compute_dirvecdotorivec
+      of vhlab-toolbox-python, exported here under this name. In MATLAB
+      the two are the same code.
 
   - name: compute_fwhh
     type: function
     matlab_path: "+vis/+oridir/+index/compute_fwhh.m"
     matlab_last_sync_hash: "3c9b1fdd"
-    status: porting_deferred
+    python_path: "vis/oridir/index/vectorindexes.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_FWHH - Compute full width at half height of a
-      response curve". Portable numerics for orientation / direction indexes;
-      waits for the oridir_tuning calculator.
+      Same results. Period is a keyword-only argument.
 
   - name: compute_halfwidth
     type: function
     matlab_path: "+vis/+oridir/+index/compute_halfwidth.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "COMPUTE_LOWHALFMAX". The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.compute_halfwidth of vhlab-toolbox-matlab
-      (36b9022) apart from package names. vhlab-toolbox-python does not have
-      it yet. Port it there (it belongs to vlt) and re-export it here, so
-      there is one Python copy.
+      The function vlt.neuro.vision.oridir.index.compute_halfwidth of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: compute_orientationindex
     type: function
     matlab_path: "+vis/+oridir/+index/compute_orientationindex.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line:
-      "vlt.neuro.vision.oridir.index.compute_orientationindex". The MATLAB
-      source is the same as
-      vlt.neuro.vision.oridir.index.compute_orientationindex of vhlab-toolbox-
-      matlab (36b9022) apart from package names. vhlab-toolbox-python already
-      has that function, as
-      vlt.neuro.vision.oridir.index.compute_orientationindex
-      (vlt/neuro/vision/oridir/index/compute_orientationindex.py at 8a08965);
-      call it there. Its agreement with the MATLAB original was not re-checked
-      here. When this package is ported, re-export it from vlt instead of
-      writing it a second time.
+      The function
+      vlt.neuro.vision.oridir.index.compute_orientationindex of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. DIFFERENCE for a peak at an angle outside
+      [0, 360) or a NaN response: MATLAB wraps the angle before it looks
+      up the response, and skips NaN. Every caller in this package gives
+      wrapped angles and no NaN.
 
   - name: compute_orientationvector
     type: function
     matlab_path: "+vis/+oridir/+index/compute_orientationvector.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line:
-      "vlt.neuro.vision.oridir.index.compute_orientationvector". The MATLAB
-      source is the same as
-      vlt.neuro.vision.oridir.index.compute_orientationvector of vhlab-
-      toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-python
-      does not have it yet. Port it there (it belongs to vlt) and re-export it
-      here, so there is one Python copy.
+      The function
+      vlt.neuro.vision.oridir.index.compute_orientationvector of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: compute_tuningwidth
     type: function
     matlab_path: "+vis/+oridir/+index/compute_tuningwidth.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "vlt.neuro.vision.oridir.index.compute_tuningwidth".
-      The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.compute_tuningwidth of vhlab-toolbox-
-      matlab (36b9022) apart from package names. vhlab-toolbox-python already
-      has that function, as vlt.neuro.vision.oridir.index.compute_tuningwidth
-      (vlt/neuro/vision/oridir/index/compute_tuningwidth.py at 8a08965); call
-      it there. Its agreement with the MATLAB original was not re-checked
-      here. When this package is ported, re-export it from vlt instead of
-      writing it a second time.
+      The function vlt.neuro.vision.oridir.index.compute_tuningwidth of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, both search windows begin and
+      end 1 degree low.
 
   - name: fit2fitdi
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitdi.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2FITDI - direction selectivity index (DSI) from
-      double gaussian fit of direction tuning curve". The MATLAB source is the
-      same as vlt.neuro.vision.oridir.index.fit2fitdi of vhlab-toolbox-matlab
-      (36b9022) apart from package names. vhlab-toolbox-python already has
-      that function, as vlt.neuro.vision.oridir.index.fit2fitdi
-      (vlt/neuro/vision/oridir/index/fit2fitdi.py at 8a08965); call it there.
-      Its agreement with the MATLAB original was not re-checked here. When
-      this package is ported, re-export it from vlt instead of writing it a
-      second time.
+      The function vlt.neuro.vision.oridir.index.fit2fitdi of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, the index (from 1) of the
+      peak is read as an angle, so the values are taken 1 degree past
+      it.
 
   - name: fit2fitdibr
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitdibr.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "vlt.neuro.vision.oridir.index.fit2fitdibr - Direction
-      index from double gaussian fit (blank rectified)". The MATLAB source is
-      the same as vlt.neuro.vision.oridir.index.fit2fitdibr of vhlab-toolbox-
-      matlab (36b9022) apart from package names. vhlab-toolbox-python does not
-      have it yet. Port it there (it belongs to vlt) and re-export it here, so
-      there is one Python copy.
+      The function vlt.neuro.vision.oridir.index.fit2fitdibr of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: fit2fitdibr_orig
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitdibr_orig.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      The MATLAB file has no help line. The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.fit2fitdibr_orig of vhlab-toolbox-matlab
-      (36b9022) apart from package names. vhlab-toolbox-python does not have
-      it yet. Port it there (it belongs to vlt) and re-export it here, so
-      there is one Python copy.
+      The function vlt.neuro.vision.oridir.index.fit2fitdibr_orig of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: fit2fitdidiffsum
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitdidiffsum.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2FITDIDIFFSUM - direction selectivity index (DSI)
-      from double gaussian fit of direction tuning curve". The MATLAB source
-      is the same as vlt.neuro.vision.oridir.index.fit2fitdidiffsum of vhlab-
-      toolbox-matlab (36b9022) apart from package names. vhlab-toolbox-python
-      already has that function, as
-      vlt.neuro.vision.oridir.index.fit2fitdidiffsum
-      (vlt/neuro/vision/oridir/index/fit2fitdidiffsum.py at 8a08965); call it
-      there. Its agreement with the MATLAB original was not re-checked here.
-      When this package is ported, re-export it from vlt instead of writing it
-      a second time.
+      The function vlt.neuro.vision.oridir.index.fit2fitdidiffsum of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, the index (from 1) of the
+      peak is read as an angle, so the values are taken 1 degree past
+      it.
 
   - name: fit2fitdr_angle
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitdr_angle.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "vlt.neuro.vision.oridir.index.fit2fitdr_angle -
-      Direction ratio (fraction of response in certain direction) from double
-      gaussian fit". The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.fit2fitdr_angle of vhlab-toolbox-matlab
-      (36b9022) apart from package names. vhlab-toolbox-python does not have
-      it yet. Port it there (it belongs to vlt) and re-export it here, so
-      there is one Python copy.
+      The function vlt.neuro.vision.oridir.index.fit2fitdr_angle of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: fit2fitoi
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitoi.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2FITOI - Calculate orientation index from a double
-      gaussian fit of direction tuning curve". The MATLAB source is the same
-      as vlt.neuro.vision.oridir.index.fit2fitoi of vhlab-toolbox-matlab
-      (36b9022) apart from package names. vhlab-toolbox-python already has
-      that function, as vlt.neuro.vision.oridir.index.fit2fitoi
-      (vlt/neuro/vision/oridir/index/fit2fitoi.py at 8a08965); call it there.
-      Its agreement with the MATLAB original was not re-checked here. When
-      this package is ported, re-export it from vlt instead of writing it a
-      second time.
+      The function vlt.neuro.vision.oridir.index.fit2fitoi of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, the index (from 1) of the
+      peak is read as an angle, so the values are taken 1 degree past
+      it.
 
   - name: fit2fitoidiffsum
     type: function
     matlab_path: "+vis/+oridir/+index/fit2fitoidiffsum.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: ported_differently
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2FITOI - Calculate orientation index from a double
-      gaussian fit of direction tuning curve". The MATLAB source is the same
-      as vlt.neuro.vision.oridir.index.fit2fitoidiffsum of vhlab-toolbox-
-      matlab (36b9022) apart from package names. vhlab-toolbox-python already
-      has that function, as vlt.neuro.vision.oridir.index.fit2fitoidiffsum
-      (vlt/neuro/vision/oridir/index/fit2fitoidiffsum.py at 8a08965); call it
-      there. Its agreement with the MATLAB original was not re-checked here.
-      When this package is ported, re-export it from vlt instead of writing it
-      a second time.
+      The function vlt.neuro.vision.oridir.index.fit2fitoidiffsum of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, the index (from 1) of the
+      peak is read as an angle, so the values are taken 1 degree past
+      it.
 
   - name: fit2null
     type: function
     matlab_path: "+vis/+oridir/+index/fit2null.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2NULL - calculate the null (anti-preferred)
-      response from a fit to direction". The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.fit2null of vhlab-toolbox-matlab (36b9022)
-      apart from package names. vhlab-toolbox-python does not have it yet.
-      Port it there (it belongs to vlt) and re-export it here, so there is one
-      Python copy.
+      The function vlt.neuro.vision.oridir.index.fit2null of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, the index (from 1) of the
+      peak is read as an angle, so the values are taken 1 degree past
+      it.
 
   - name: fit2orth
     type: function
     matlab_path: "+vis/+oridir/+index/fit2orth.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2ORTH - calculate the orthogonal response from a
-      fit to direction". The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.fit2orth of vhlab-toolbox-matlab (36b9022)
-      apart from package names. vhlab-toolbox-python does not have it yet.
-      Port it there (it belongs to vlt) and re-export it here, so there is one
-      Python copy.
+      The function vlt.neuro.vision.oridir.index.fit2orth of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code. As in MATLAB, the index (from 1) of the
+      peak is read as an angle, so the values are taken 1 degree past
+      it.
 
   - name: fit2pref
     type: function
     matlab_path: "+vis/+oridir/+index/fit2pref.m"
     matlab_last_sync_hash: "ebd43f32"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "FIT2PREF - calculate the preferred response from a
-      fit to direction". The MATLAB source is the same as
-      vlt.neuro.vision.oridir.index.fit2pref of vhlab-toolbox-matlab (36b9022)
-      apart from package names. vhlab-toolbox-python does not have it yet.
-      Port it there (it belongs to vlt) and re-export it here, so there is one
-      Python copy.
+      The function vlt.neuro.vision.oridir.index.fit2pref of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code.
 
   - name: normalize_respstruct
     type: function
@@ -361,36 +280,28 @@ functions:
     type: function
     matlab_path: "+vis/+oridir/+index/oridir_fitindexes_classic.m"
     matlab_last_sync_hash: "9fa76a25"
-    status: porting_deferred
+    python_path: "vis/oridir/index/__init__.py"
     decision_log: >
-      MATLAB help line: "ORIDIR_FITINDEXES - compute orientation/direction
-      fits, index values". Portable numerics for orientation / direction
-      indexes; waits for the oridir_tuning calculator.
+      The function vlt.neuro.vision.oridir.index.oridir_fitindexes of
+      vhlab-toolbox-python, exported here under this name. In MATLAB the
+      two are the same code: this file keeps the fit with
+      otfit_carandini that oridir_fitindexes had before. (The function
+      in the MATLAB file is named oridir_fitindexes; MATLAB calls it by
+      the name of the file.) The fit uses Nelder-Mead, as MATLAB's
+      fminsearch, so fitted values agree to its tolerance.
 
   - name: oridir_vectorindexes
     type: function
     matlab_path: "+vis/+oridir/+index/oridir_vectorindexes.m"
-    matlab_last_sync_hash: "836cd5f"
-    status: porting_deferred
+    matlab_last_sync_hash: "836cd5f1"
+    python_path: "vis/oridir/index/vectorindexes.py"
     decision_log: >
-      MATLAB help line: "ORIDIR_VECTORINDEX - compute orientation/direction
-      vector indexes". It began as
-      vlt.neuro.vision.oridir.index.oridir_vectorindexes of vhlab-toolbox-
-      matlab (36b9022) and has since diverged from it. vhlab-toolbox-python has
-      vlt.neuro.vision.oridir.index.oridir_vectorindexes
-      (vlt/neuro/vision/oridir/index/oridir_vectorindexes.py), a port of the
-      ORIGINAL, which is not this version: the differences have to be ported,
-      here or there.
-      Diff 3c9b1fdd..836cd5f read 2026-12-30; there is no port here, so no
-      code had to follow. Two commits. (1) c8b8c6f: the angles are wrapped to
-      [0, 360) and sorted with their responses
-      (vis.oridir.index.normalize_respstruct), and a curve is orientation-only
-      if its angles span less than 180 degrees
-      (vis.oridir.index.angular_span), no longer if max(angles) <= 180. The
-      vlt version, in MATLAB and in Python, does not do this, so it is one more
-      difference to port; both functions it needs are in this package. (2) 836cd5f: ot_pref is now the angle of the
-      doubled-angle vector halved, in degrees in [0, 180); before, it was twice
-      the preferred orientation (NDIcalc-vis-matlab issue 129). The same fix
-      is VH-Lab/vhlab-toolbox-matlab pull request 164 and
-      VH-Lab/vhlab-toolbox-python pull request 32. Stored values computed
-      before it must be recomputed, not halved.
+      Same fields, in a dict. This is the +vis version: it normalizes
+      the angles and has half_low, half_high and fwhh;
+      vlt.neuro.vision.oridir.index.oridir_vectorindexes has neither.
+      ot_index is always NaN, as in MATLAB, which assigns the value to a
+      variable vi_ot_index instead of the field. dir_index is there only
+      if the curve samples direction. DELIBERATE DIFFERENCE: if the
+      trials of every stimulus are identical, the Hotelling p values are
+      NaN; MATLAB, which inverts a zero covariance, gives 0 or NaN
+      depending on the signs of the mean vector.

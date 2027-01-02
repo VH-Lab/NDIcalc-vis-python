@@ -7,12 +7,13 @@ project_metadata:
   naming_policy: "Strict MATLAB Mirror"
   indexing_policy: "1-based for counted concepts, 0-based for indexes into Python lists and arrays"
   notes: >
-    speed_tuning, speed_tuning_bootstrap and hartley ported 2026-12-30. The
+    Ported 2026-12-30 (speed, hartley) and 2027-01-01 (the others). The
     folder is found by the ndi.calc package of NDI-python, which looks for
     ndi/calc/<name> in every installed package
-    (Waltham-Data-Science/NDI-python#383). The functions that are not ported
-    are recorded so that a change to any of them in MATLAB is noticed; their
-    files were not studied line by line.
+    (Waltham-Data-Science/NDI-python#383). MATLAB writes the individual
+    responses of a tuning curve with one row per repetition and NDI-python
+    with one row per stimulus; the calculators read both
+    (_by_stimulus in src/vis/speed/curves.py).
 
 functions:
 
@@ -21,22 +22,34 @@ functions:
     matlab_path: "+ndi/+calc/+vis/contrast_sensitivity.m"
     matlab_last_sync_hash: "b8c25727"
     inherits: "ndi.calculator"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/contrast.py"
     decision_log: >
-      MATLAB help line: "CONTRAST_TUNING - a contrast_sensitivity
-      demonstration of an ndi.calculator object". An ndi.calculator. NOT
-      STARTED; it can be written beside speed.py.
+      Same documents, and plot takes matplotlib axes. generate_mock_docs makes
+      the same mock cell; it does not write or read the expected documents,
+      which are in NDIcalc-vis-matlab and are compared in
+      tests/test_calc_contrast.py. KEPT FROM MATLAB: only tuning curves with
+      the label 'Contrast', with a capital, are used, while contrast_tuning
+      takes 'contrast' too; and response_type is 'mean' if there is only one
+      response document, even if that is an F1 response. ALSO KEPT, and
+      probably an error there: if the element has responses to more than one
+      presentation, the response document is looked up in the list of all of
+      them with an index into the list of one presentation, so it can be that
+      of another presentation.
 
   - name: contrast_tuning
     type: class
     matlab_path: "+ndi/+calc/+vis/contrast_tuning.m"
-    matlab_last_sync_hash: "65aa1b27"
+    matlab_last_sync_hash: "f70efd71"
     inherits: "ndi.calc.tuning_fit"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/contrast.py"
     decision_log: >
-      MATLAB help line: "CONTRAST_TUNING - a contrast_tuning demonstration
-      of an ndi.calculator object". An ndi.calculator. NOT STARTED; it can
-      be written beside speed.py.
+      Same documents, and plot takes matplotlib axes. All fields of MATLAB's 9
+      self-tests are compared in tests/test_calc_contrast.py. NDI-python's
+      tuningcurvedoc2vhlabrespstruct does not subtract the control from single
+      trials, divides the spread of the control by n, and expects one row per
+      stimulus where documents written by MATLAB have one row per trial;
+      response_structure in _tuning.py makes up for that (if there are as many
+      trials as stimuli it cannot tell, and takes rows for stimuli).
 
   - name: hartley
     type: class
@@ -61,23 +74,25 @@ functions:
   - name: oridir_tuning
     type: class
     matlab_path: "+ndi/+calc/+vis/oridir_tuning.m"
-    matlab_last_sync_hash: "3c9b1fdd"
+    matlab_last_sync_hash: "f70efd71"
     inherits: "ndi.calc.tuning_fit"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/oridir.py"
     decision_log: >
-      MATLAB help line: "oridir_tuning - ndi.calculator object that". An
-      ndi.calculator. NOT STARTED; it can be written beside speed.py.
+      Same documents. plot takes matplotlib axes. tests/test_calc_oridir.py
+      compares it with the stored results of MATLAB's 7 self-tests;
+      generate_mock_parameters makes the same mock cells. calculate returns
+      an empty list where MATLAB returns {} (a NaN mean response).
 
   - name: spatial_frequency_tuning
     type: class
     matlab_path: "+ndi/+calc/+vis/spatial_frequency_tuning.m"
-    matlab_last_sync_hash: "65aa1b27"
+    matlab_last_sync_hash: "f70efd71"
     inherits: "ndi.calc.tuning_fit"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/frequency.py"
     decision_log: >
-      MATLAB help line: "SPATIAL_FREQUENCY_TUNING - a
-      spatial_frequency_tuning demonstration of an ndi.calculator object".
-      An ndi.calculator. NOT STARTED; it can be written beside speed.py.
+      Same documents. plot takes matplotlib axes and the option useAbsolute.
+      All fields of MATLAB's 22 self-tests are compared in
+      tests/test_calc_frequency.py. See contrast_tuning about single trials.
 
   - name: speed_tuning
     type: class
@@ -106,10 +121,10 @@ functions:
   - name: temporal_frequency_tuning
     type: class
     matlab_path: "+ndi/+calc/+vis/temporal_frequency_tuning.m"
-    matlab_last_sync_hash: "65aa1b27"
+    matlab_last_sync_hash: "f70efd71"
     inherits: "ndi.calc.tuning_fit"
-    status: porting_deferred
+    python_path: "ndi/calc/vis/frequency.py"
     decision_log: >
-      MATLAB help line: "TEMPORAL_FREQUENCY_TUNING - a
-      temporal_frequency_tuning demonstration of an ndi.calculator object".
-      An ndi.calculator. NOT STARTED; it can be written beside speed.py.
+      Same documents. plot takes matplotlib axes and the option useAbsolute.
+      All fields of MATLAB's 8 self-tests are compared in
+      tests/test_calc_frequency.py. See contrast_tuning about single trials.

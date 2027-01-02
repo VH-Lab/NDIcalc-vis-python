@@ -28,6 +28,7 @@ from .plots import (
     plotField,
     plotSymbols,
 )
+from .stacks import exportCellTable, plotStack, plotStackBySubject, stackData
 from .tables import (
     assembleFieldTable,
     chooseField,
@@ -46,12 +47,16 @@ __all__ = [
     "cumulativeHistogram",
     "drawBarsAndArrows",
     "epochConditions",
+    "exportCellTable",
     "fieldChoices",
     "fieldData",
     "fitParams2indexes",
     "fitTable",
     "plotField",
+    "plotStack",
+    "plotStackBySubject",
     "plotSymbols",
     "readBinaryDoc",
+    "stackData",
     "tuningCurveEpochs",
 ]

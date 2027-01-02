@@ -33,7 +33,8 @@ Only what NDI-python's text cannot say for us:
 | Python tree | `src/`, mirroring the MATLAB packages without the `+`: `src/vis/oridir/cellmap/` |
 | A ported entry | has a `python_path` and no `status`, as in NDI-python |
 | An unported entry | has a `status` from NDI-python's vocabulary and a `decision_log` |
-| Packages nobody has started | have a bridge file too, in the mirrored directory (`src/vis/speed/`, `src/ndi/calc/vis/`, ...), with every function recorded as not ported. Such a directory holds only that file until the first port; `src/ndi/` in particular is not a Python package here and is not installed |
+| Packages nobody has started | have a bridge file too, in the mirrored directory (`src/vis/speed/`, `src/ndi/calc/vis/`, ...), with every function recorded as not ported. Such a directory holds only that file until the first port |
+| `src/ndi/` | is merged into the `ndi` package of NDI-python, so it has no `__init__.py` in `src/ndi/`, `src/ndi/calc/`, `src/ndi/fun/` or `src/ndi/test/` |
 | Environment variables | `NDICALC_VIS_MATLAB_PATH`: the NDIcalc-vis-matlab checkout (default: a sibling directory `NDIcalc-vis-matlab`). `NDICALC_VIS_BRIDGE_CHECK_STRICT`: set by CI; a check that cannot run then fails instead of skipping |
 
 ## What CI checks

@@ -18,6 +18,7 @@ yaml = pytest.importorskip("yaml")
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 BRIDGES = sorted(SRC.rglob("ndicalc_vis_matlab_python_bridge.yaml"))
+SHARED = {"ndi.fun", "ndi.test"}  # NDI-python has the __init__.py
 NOT_PORTED = {"porting_deferred", "matlab_only", "retired", "ported_differently"}
 
 
@@ -47,7 +48,10 @@ def test_entry(bridge, entry):
     assert entry.get("matlab_last_sync_hash"), "every entry records a MATLAB commit"
     if "python_path" in entry:
         assert (SRC / entry["python_path"]).is_file(), entry["python_path"]
-        module = importlib.import_module(_package(bridge))
+        package = _package(bridge)
+        if package in SHARED:  # NDI-python's own package: the function is in a module of its name
+            package = f"{package}.{entry['name']}"
+        module = importlib.import_module(package)
         assert entry["name"] in module.__all__, f"{entry['name']} is not exported"
         assert callable(getattr(module, entry["name"]))
     else:
@@ -69,7 +73,7 @@ def test_every_exported_function_has_an_entry():
 
 def test_a_package_with_no_python_code_claims_no_port():
     for bridge in BRIDGES:
-        if _started(bridge):
+        if _started(bridge) or _package(bridge) in SHARED:
             continue
         data = yaml.safe_load(bridge.read_text())
         claimed = [e["name"] for e in (data.get("functions") or []) if "python_path" in e]

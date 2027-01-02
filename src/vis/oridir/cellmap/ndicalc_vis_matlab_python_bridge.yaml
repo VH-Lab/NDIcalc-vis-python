@@ -124,11 +124,6 @@ functions:
     python_path: "vis/oridir/cellmap/plots.py"
     decision_log: "Exact match; stairs is ax.step(where='post')."
 
-  # -----------------------------------------------------------------------
-  # Not ported yet. None of these is used by the tutorial for the dataset of
-  # Li et al. (2008), which is what the first port was for.
-  # -----------------------------------------------------------------------
-
   - name: bootstrapTable
     matlab_path: "+vis/+oridir/+cellmap/bootstrapTable.m"
     matlab_last_sync_hash: "dd111b7d"
@@ -154,26 +149,36 @@ functions:
 
   - name: stackData
     matlab_path: "+vis/+oridir/+cellmap/stackData.m"
-    matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
+    matlab_last_sync_hash: "23c95cc1"
+    python_path: "vis/oridir/cellmap/stacks.py"
     decision_log: >
-      All the fields of a stack in stack coordinates. Portable; needs only
-      what is already here.
+      Same tables; probeIndex is 0-based. Options that leave no field
+      raise ValueError; MATLAB fails there too, with a message about
+      something else.
 
   - name: plotStack
     matlab_path: "+vis/+oridir/+cellmap/plotStack.m"
-    matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
-    decision_log: "The plot of stackData; ports with it."
+    matlab_last_sync_hash: "23c95cc1"
+    python_path: "vis/oridir/cellmap/stacks.py"
+    decision_log: >
+      Returns (fig, T, fields), a matplotlib figure. Same options and
+      the same title text.
 
   - name: plotStackBySubject
     matlab_path: "+vis/+oridir/+cellmap/plotStackBySubject.m"
-    matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
-    decision_log: "plotStack for every subject of several sessions; ports with it."
+    matlab_last_sync_hash: "23c95cc1"
+    python_path: "vis/oridir/cellmap/stacks.py"
+    decision_log: >
+      Returns (T, subjects, figs). PlotArguments is a dict. The name of
+      the session is the label of each figure (fig.get_label()), where
+      MATLAB sets Name. As in MATLAB, PlotArguments has no effect with
+      MakePlots=False.
 
   - name: exportCellTable
     matlab_path: "+vis/+oridir/+cellmap/exportCellTable.m"
-    matlab_last_sync_hash: "dd111b7d"
-    status: porting_deferred
-    decision_log: "Writes a cell table to files. Portable; no Python caller yet."
+    matlab_last_sync_hash: "23c95cc1"
+    python_path: "vis/oridir/cellmap/stacks.py"
+    decision_log: >
+      Same two files. Returns a list of names. Format "parquet", the
+      default, needs the package pyarrow. simulation is stored as an
+      integer, where MATLAB stores a double.
